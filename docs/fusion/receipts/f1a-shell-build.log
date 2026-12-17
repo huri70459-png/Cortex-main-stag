@@ -1,0 +1,919 @@
+
+> nextjs_tailwind_shadcn_ts@0.2.1 build
+> next build && mkdir -p .next/standalone/shell && cp -r .next/static .next/standalone/shell/.next/ && cp -r public .next/standalone/shell/
+
+▲ Next.js 16.5.2 (Turbopack)
+- Environments: .env
+⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of /vercel/sandbox/repo/package-lock.json as the root directory.
+ To silence this warning, set `turbopack.root` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
+ Detected additional lockfiles: 
+   * /vercel/sandbox/repo/shell/bun.lock
+
+✓ Running next.config.ts took 62ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1432ms
+  Skipping validation of types
+  Finished TypeScript config validation in 24ms ...
+  Collecting page data using 15 workers ...
+  Generating static pages using 15 workers (0/32) ...
+  Generating static pages using 15 workers (8/32) 
+  Generating static pages using 15 workers (16/32) 
+[jobs] worker started (interval 15 s, kinds: REINDEX_FOLDER, SYNC_VAULT, COMPRESS_FOLDER)
+[jobs] worker started (interval 15 s, kinds: REINDEX_FOLDER, SYNC_VAULT, COMPRESS_FOLDER)
+[vault] reconcile(boot): notes=49 files=49 exported=0 imported=0 merged=0 conflicts=0 failed=0 deletes=0 in 73 ms
+[vault] watcher started on /vercel/sandbox/repo/shell/vault (500 ms debounce)
+[trust] boot ok: dead-drop replayed=0, stale leases reclaimed=0, vault 49 notes in 73 ms (0 conflicts)
+[vault] reconcile(boot): notes=49 files=49 exported=0 imported=0 merged=0 conflicts=0 failed=0 deletes=0 in 88 ms
+[vault] watcher started on /vercel/sandbox/repo/shell/vault (500 ms debounce)
+[trust] boot ok: dead-drop replayed=0, stale leases reclaimed=0, vault 49 notes in 88 ms (0 conflicts)
+  Generating static pages using 15 workers (24/32) 
+✓ Generating static pages using 15 workers (32/32) in 390ms
+Turbopack build encountered 24 warnings:
+./shell/src/lib/audit.ts:110:8
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m108 |[0m [36mexport[0m [36masync[0m [36mfunction[0m reconcileAuditDeadDrop(): [33mPromise[0m<[33mReconcileResult[0m> {
+  [90m109 |[0m   [36mconst[0m result: [33mReconcileResult[0m = { replayed: [35m0[0m, rotated: [36mnull[0m, skippedUnparseable: [35m0[0m };
+[33m[1m>[0m [90m110 |[0m   [36mif[0m (!fs.existsSync([33mDEAD_DROP_PATH[0m)) [36mreturn[0m result;
+  [90m    |[0m        [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m111 |[0m
+  [90m112 |[0m   [36mconst[0m raw = fs.readFileSync([33mDEAD_DROP_PATH[0m, [32m"utf8"[0m);
+  [90m113 |[0m   [36mconst[0m lines = raw.split([32m"\n"[0m).filter((l) => l.trim().length > [35m0[0m);
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: fs.existsSync(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  #1 [App Route]:
+    ./shell/src/lib/audit.ts
+    ./shell/src/app/api/generators/mindmap/route.ts
+
+  #2 [App Route]:
+    ./shell/src/lib/audit.ts
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/notes/route.ts
+
+  #3 [Server Component]:
+    ./shell/src/lib/audit.ts
+    ./shell/src/lib/trust-boot.ts
+    ./shell/src/app/layout.tsx
+
+
+./shell/src/lib/audit.ts:112:15
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m110 |[0m   [36mif[0m (!fs.existsSync([33mDEAD_DROP_PATH[0m)) [36mreturn[0m result;
+  [90m111 |[0m
+[33m[1m>[0m [90m112 |[0m   [36mconst[0m raw = fs.readFileSync([33mDEAD_DROP_PATH[0m, [32m"utf8"[0m);
+  [90m    |[0m               [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m113 |[0m   [36mconst[0m lines = raw.split([32m"\n"[0m).filter((l) => l.trim().length > [35m0[0m);
+  [90m114 |[0m   [36mif[0m (lines.length === [35m0[0m) {
+  [90m115 |[0m     [90m// empty file: rotate it away immediately[0m
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: fs.readFileSync(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  #1 [App Route]:
+    ./shell/src/lib/audit.ts
+    ./shell/src/app/api/generators/mindmap/route.ts
+
+  #2 [App Route]:
+    ./shell/src/lib/audit.ts
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/notes/route.ts
+
+  #3 [Server Component]:
+    ./shell/src/lib/audit.ts
+    ./shell/src/lib/trust-boot.ts
+    ./shell/src/app/layout.tsx
+
+
+./shell/src/lib/vault.ts:158:12
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m156 |[0m     [36mconst[0m abs = path.join(cfg.root, cfg.attachmentsDir, name);
+  [90m157 |[0m     [36mtry[0m {
+[33m[1m>[0m [90m158 |[0m       [36mif[0m (!fs.existsSync(abs)) writeFileAtomic(abs, [33mBuffer[0m.[36mfrom[0m(compact, [32m"base64"[0m));
+  [90m    |[0m            [33m[1m^^^^^^^^^^^^^^^^^^[0m
+  [90m159 |[0m     } [36mcatch[0m (err) {
+  [90m160 |[0m       console.warn([32m"[vault] asset extraction failed (non-fatal):"[0m, err [36minstanceof[0m [33mError[0m ?...
+  [90m161 |[0m     }
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: fs.existsSync(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  #1 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/vault/attachment/[name]/route.ts
+
+  #2 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/notes/route.ts
+
+  #3 [Server Component]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/trust-boot.ts
+    ./shell/src/app/layout.tsx
+
+
+./shell/src/lib/vault.ts:1077:11
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m1075 |[0m       [36mconst[0m mirror = [36mawait[0m db.vaultMirror.findUnique({ where: { noteId } });
+  [90m1076 |[0m       [36mif[0m (!mirror) [36mreturn[0m { ok: [36mtrue[0m, removed: [36mfalse[0m };
+[33m[1m>[0m [90m1077 |[0m       [36mif[0m (fs.existsSync(path.join(cfg.root, mirror.vaultPath))) {
+  [90m     |[0m           [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m1078 |[0m         rmSafe(path.join(cfg.root, mirror.vaultPath));
+  [90m1079 |[0m       }
+  [90m1080 |[0m       [36mawait[0m db.vaultMirror.deleteMany({ where: { noteId } });
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: fs.existsSync(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  #1 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/vault/attachment/[name]/route.ts
+
+  #2 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/notes/route.ts
+
+  #3 [Server Component]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/trust-boot.ts
+    ./shell/src/app/layout.tsx
+
+
+./shell/src/lib/vault.ts:156:17
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m154 |[0m     [36mconst[0m sha = createHash([32m"sha256"[0m).update([33mBuffer[0m.[36mfrom[0m(compact, [32m"base64"[0m)).digest([32m"hex"[0m);
+  [90m155 |[0m     [36mconst[0m name = [32m`[0m${sha[32m}.[0m${ext[32m}`[0m;
+[33m[1m>[0m [90m156 |[0m     [36mconst[0m abs = path.join(cfg.root, cfg.attachmentsDir, name);
+  [90m    |[0m                 [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m157 |[0m     [36mtry[0m {
+  [90m158 |[0m       [36mif[0m (!fs.existsSync(abs)) writeFileAtomic(abs, [33mBuffer[0m.[36mfrom[0m(compact, [32m"base64"[0m));
+  [90m159 |[0m     } [36mcatch[0m (err) {
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: path.join(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  #1 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/vault/attachment/[name]/route.ts
+
+  #2 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/notes/route.ts
+
+  #3 [Server Component]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/trust-boot.ts
+    ./shell/src/app/layout.tsx
+
+
+./shell/src/lib/vault.ts:670:20
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m668 |[0m     [36mtry[0m {
+  [90m669 |[0m       fs.mkdirSync(cfg.root, { recursive: [36mtrue[0m });
+[33m[1m>[0m [90m670 |[0m       fs.mkdirSync(path.join(cfg.root, cfg.attachmentsDir), { recursive: [36mtrue[0m });
+  [90m    |[0m                    [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m671 |[0m       [36mconst[0m [notes, folders, mirrors] = [36mawait[0m [33mPromise[0m.all([
+  [90m672 |[0m         db.note.findMany(),
+  [90m673 |[0m         db.folder.findMany({ select: { id: [36mtrue[0m, name: [36mtrue[0m, parentId: [36mtrue[0m } }),
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: path.join(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  #1 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/vault/attachment/[name]/route.ts
+
+  #2 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/notes/route.ts
+
+  #3 [Server Component]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/trust-boot.ts
+    ./shell/src/app/layout.tsx
+
+
+./shell/src/lib/vault.ts:742:30
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m740 |[0m               [90m// fresh export (file write now, mirror row bulk-inserted after[0m
+  [90m741 |[0m               [90m// the pool — watcher events can only drain after we commit)[0m
+[33m[1m>[0m [90m742 |[0m               writeVaultFile(path.join(cfg.root, rel), ours);
+  [90m    |[0m                              [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m743 |[0m               mirrorCreates.push({
+  [90m744 |[0m                 noteId: note.id,
+  [90m745 |[0m                 vaultPath: rel,
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: path.join(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  #1 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/vault/attachment/[name]/route.ts
+
+  #2 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/notes/route.ts
+
+  #3 [Server Component]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/trust-boot.ts
+    ./shell/src/app/layout.tsx
+
+
+./shell/src/lib/vault.ts:759:28
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m757 |[0m             }
+  [90m758 |[0m             [90m// DB ahead (crashed export, moved folder in DB, ...): re-export[0m
+[33m[1m>[0m [90m759 |[0m             writeVaultFile(path.join(cfg.root, rel), ours);
+  [90m    |[0m                            [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m760 |[0m             [36mif[0m (oldRel && oldRel !== rel) rmSafe(path.join(cfg.root, oldRel));
+  [90m761 |[0m             [36mawait[0m upsertMirror(note.id, rel, ours, [32m"in_sync"[0m);
+  [90m762 |[0m             [36mif[0m (note.vaultSyncStatus !== [32m"synced"[0m) statusOps.set(note.id, [32m"synced"[0m);
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: path.join(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  #1 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/vault/attachment/[name]/route.ts
+
+  #2 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/notes/route.ts
+
+  #3 [Server Component]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/trust-boot.ts
+    ./shell/src/app/layout.tsx
+
+
+./shell/src/lib/vault.ts:760:50
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m758 |[0m             [90m// DB ahead (crashed export, moved folder in DB, ...): re-export[0m
+  [90m759 |[0m             writeVaultFile(path.join(cfg.root, rel), ours);
+[33m[1m>[0m [90m760 |[0m             [36mif[0m (oldRel && oldRel !== rel) rmSafe(path.join(cfg.root, oldRel));
+  [90m    |[0m                                                  [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m761 |[0m             [36mawait[0m upsertMirror(note.id, rel, ours, [32m"in_sync"[0m);
+  [90m762 |[0m             [36mif[0m (note.vaultSyncStatus !== [32m"synced"[0m) statusOps.set(note.id, [32m"synced"[0m);
+  [90m763 |[0m             stats.exported++;
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: path.join(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  #1 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/vault/attachment/[name]/route.ts
+
+  #2 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/notes/route.ts
+
+  #3 [Server Component]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/trust-boot.ts
+    ./shell/src/app/layout.tsx
+
+
+./shell/src/lib/vault.ts:775:30
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m773 |[0m             [90m// base := exact bytes on disk holds byte-for-byte.[0m
+  [90m774 |[0m             [36mif[0m (ours !== theirs) {
+[33m[1m>[0m [90m775 |[0m               writeVaultFile(path.join(cfg.root, effectiveRel), ours);
+  [90m    |[0m                              [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m776 |[0m             }
+  [90m777 |[0m             [36mif[0m (!mirror || mirror.vaultPath !== effectiveRel || ours !== base) {
+  [90m778 |[0m               [36mawait[0m upsertMirror(note.id, effectiveRel, ours, [32m"in_sync"[0m);
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: path.join(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  #1 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/vault/attachment/[name]/route.ts
+
+  #2 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/notes/route.ts
+
+  #3 [Server Component]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/trust-boot.ts
+    ./shell/src/app/layout.tsx
+
+
+./shell/src/lib/vault.ts:797:28
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m795 |[0m           [36mif[0m (sameContent(theirs, base)) {
+  [90m796 |[0m             [90m// only the DB changed: export[0m
+[33m[1m>[0m [90m797 |[0m             writeVaultFile(path.join(cfg.root, effectiveRel), ours);
+  [90m    |[0m                            [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m798 |[0m             [36mif[0m (oldRel && oldRel !== effectiveRel) rmSafe(path.join(cfg.root, oldRel));
+  [90m799 |[0m             [36mawait[0m upsertMirror(note.id, effectiveRel, ours, [32m"in_sync"[0m);
+  [90m800 |[0m             [36mif[0m (note.vaultSyncStatus !== [32m"synced"[0m) statusOps.set(note.id, [32m"synced"[0m);
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: path.join(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  #1 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/vault/attachment/[name]/route.ts
+
+  #2 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/notes/route.ts
+
+  #3 [Server Component]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/trust-boot.ts
+    ./shell/src/app/layout.tsx
+
+
+./shell/src/lib/vault.ts:798:59
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m796 |[0m             [90m// only the DB changed: export[0m
+  [90m797 |[0m             writeVaultFile(path.join(cfg.root, effectiveRel), ours);
+[33m[1m>[0m [90m798 |[0m             [36mif[0m (oldRel && oldRel !== effectiveRel) rmSafe(path.join(cfg.root, oldRel));
+  [90m    |[0m                                                           [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m799 |[0m             [36mawait[0m upsertMirror(note.id, effectiveRel, ours, [32m"in_sync"[0m);
+  [90m800 |[0m             [36mif[0m (note.vaultSyncStatus !== [32m"synced"[0m) statusOps.set(note.id, [32m"synced"[0m);
+  [90m801 |[0m             stats.exported++;
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: path.join(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  #1 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/vault/attachment/[name]/route.ts
+
+  #2 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/notes/route.ts
+
+  #3 [Server Component]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/trust-boot.ts
+    ./shell/src/app/layout.tsx
+
+
+./shell/src/lib/vault.ts:880:49
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m878 |[0m         [36mconst[0m orphanMirrors = mirrors.filter((m) => !noteIds.has(m.noteId));
+  [90m879 |[0m         [36mif[0m (orphanMirrors.length > [35m0[0m) {
+[33m[1m>[0m [90m880 |[0m           [36mfor[0m ([36mconst[0m m [36mof[0m orphanMirrors) rmSafe(path.join(cfg.root, m.vaultPath));
+  [90m    |[0m                                                 [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m881 |[0m           [36mconst[0m orphanIds = orphanMirrors.map((m) => m.noteId);
+  [90m882 |[0m           [36mfor[0m ([36mlet[0m i = [35m0[0m; i < orphanIds.length; i += [35m200[0m) {
+  [90m883 |[0m             [36mawait[0m db.vaultMirror.deleteMany({
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: path.join(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  #1 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/vault/attachment/[name]/route.ts
+
+  #2 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/notes/route.ts
+
+  #3 [Server Component]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/trust-boot.ts
+    ./shell/src/app/layout.tsx
+
+
+./shell/src/lib/vault.ts:1022:40
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m1020 |[0m       [36mlet[0m diskRel: string | [36mnull[0m = [36mnull[0m;
+  [90m1021 |[0m       [36mfor[0m ([36mconst[0m cand [36mof[0m candidates) {
+[33m[1m>[0m [90m1022 |[0m         [36mconst[0m raw = [36mawait[0m readFileSafe(path.join(cfg.root, cand));
+  [90m     |[0m                                        [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m1023 |[0m         [36mif[0m (raw !== [36mnull[0m) {
+  [90m1024 |[0m           theirs = raw;
+  [90m1025 |[0m           diskRel = cand;
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: path.join(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  #1 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/vault/attachment/[name]/route.ts
+
+  #2 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/notes/route.ts
+
+  #3 [Server Component]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/trust-boot.ts
+    ./shell/src/app/layout.tsx
+
+
+./shell/src/lib/vault.ts:1030:24
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m1028 |[0m       }
+  [90m1029 |[0m       [36mif[0m (theirs === [36mnull[0m) {
+[33m[1m>[0m [90m1030 |[0m         writeVaultFile(path.join(cfg.root, rel), ours);
+  [90m     |[0m                        [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m1031 |[0m         [36mif[0m (oldRel && oldRel !== rel) rmSafe(path.join(cfg.root, oldRel));
+  [90m1032 |[0m         [36mawait[0m upsertMirror(noteId, rel, ours, [32m"in_sync"[0m);
+  [90m1033 |[0m         [36mawait[0m db.note.update({ where: { id: noteId }, data: { vaultSyncStatus: [32m"synced"[0m ...
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: path.join(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  #1 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/vault/attachment/[name]/route.ts
+
+  #2 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/notes/route.ts
+
+  #3 [Server Component]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/trust-boot.ts
+    ./shell/src/app/layout.tsx
+
+
+./shell/src/lib/vault.ts:1031:46
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m1029 |[0m ... === [36mnull[0m) {
+  [90m1030 |[0m ...ltFile(path.join(cfg.root, rel), ours);
+[33m[1m>[0m [90m1031 |[0m ...el && oldRel !== rel) rmSafe(path.join(cfg.root, oldRel));
+  [90m     |[0m                                 [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m1032 |[0m ...sertMirror(noteId, rel, ours, [32m"in_sync"[0m);
+  [90m1033 |[0m ....note.update({ where: { id: noteId }, data: { vaultSyncStatus: [32m"synced"[0m } }).[36mcatch[0m(()...
+  [90m1034 |[0m ... ok: [36mtrue[0m, action: [32m"export"[0m, vaultPath: rel };
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: path.join(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  #1 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/vault/attachment/[name]/route.ts
+
+  #2 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/notes/route.ts
+
+  #3 [Server Component]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/trust-boot.ts
+    ./shell/src/app/layout.tsx
+
+
+./shell/src/lib/vault.ts:1040:45
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m1038 |[0m ...ent(ours, theirs)) {
+  [90m1039 |[0m ...[90mAt-only drift is normalized onto disk so base := disk bytes[0m
+[33m[1m>[0m [90m1040 |[0m ...== theirs) writeVaultFile(path.join(cfg.root, effectiveRel), ours);
+  [90m     |[0m                              [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m1041 |[0m ...rtMirror(noteId, effectiveRel, ours, [32m"in_sync"[0m);
+  [90m1042 |[0m ...ote.update({ where: { id: noteId }, data: { vaultSyncStatus: [32m"synced"[0m } }).[36mcatch[0m(() =..[36m.[0m
+  [90m1043 |[0m ...k: [36mtrue[0m, action: [32m"noop"[0m, vaultPath: effectiveRel };
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: path.join(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  #1 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/vault/attachment/[name]/route.ts
+
+  #2 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/notes/route.ts
+
+  #3 [Server Component]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/trust-boot.ts
+    ./shell/src/app/layout.tsx
+
+
+./shell/src/lib/vault.ts:1046:24
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m1044 |[0m       }
+  [90m1045 |[0m       [36mif[0m (sameContent(theirs, base)) {
+[33m[1m>[0m [90m1046 |[0m         writeVaultFile(path.join(cfg.root, effectiveRel), ours);
+  [90m     |[0m                        [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m1047 |[0m         [36mif[0m (oldRel && oldRel !== effectiveRel) rmSafe(path.join(cfg.root, oldRel));
+  [90m1048 |[0m         [36mawait[0m upsertMirror(noteId, effectiveRel, ours, [32m"in_sync"[0m);
+  [90m1049 |[0m         [36mawait[0m db.note.update({ where: { id: noteId }, data: { vaultSyncStatus: [32m"synced"[0m ...
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: path.join(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  #1 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/vault/attachment/[name]/route.ts
+
+  #2 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/notes/route.ts
+
+  #3 [Server Component]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/trust-boot.ts
+    ./shell/src/app/layout.tsx
+
+
+./shell/src/lib/vault.ts:1047:55
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m1045 |[0m ...irs, base)) {
+  [90m1046 |[0m ...th.join(cfg.root, effectiveRel), ours);
+[33m[1m>[0m [90m1047 |[0m ...Rel !== effectiveRel) rmSafe(path.join(cfg.root, oldRel));
+  [90m     |[0m                                 [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m1048 |[0m ...r(noteId, effectiveRel, ours, [32m"in_sync"[0m);
+  [90m1049 |[0m ...ate({ where: { id: noteId }, data: { vaultSyncStatus: [32m"synced"[0m } }).[36mcatch[0m(() => [36mundef...[0m
+  [90m1050 |[0m ..., action: [32m"export"[0m, vaultPath: effectiveRel };
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: path.join(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  #1 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/vault/attachment/[name]/route.ts
+
+  #2 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/notes/route.ts
+
+  #3 [Server Component]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/trust-boot.ts
+    ./shell/src/app/layout.tsx
+
+
+./shell/src/lib/vault.ts:1077:25
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m1075 |[0m       [36mconst[0m mirror = [36mawait[0m db.vaultMirror.findUnique({ where: { noteId } });
+  [90m1076 |[0m       [36mif[0m (!mirror) [36mreturn[0m { ok: [36mtrue[0m, removed: [36mfalse[0m };
+[33m[1m>[0m [90m1077 |[0m       [36mif[0m (fs.existsSync(path.join(cfg.root, mirror.vaultPath))) {
+  [90m     |[0m                         [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m1078 |[0m         rmSafe(path.join(cfg.root, mirror.vaultPath));
+  [90m1079 |[0m       }
+  [90m1080 |[0m       [36mawait[0m db.vaultMirror.deleteMany({ where: { noteId } });
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: path.join(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  #1 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/vault/attachment/[name]/route.ts
+
+  #2 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/notes/route.ts
+
+  #3 [Server Component]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/trust-boot.ts
+    ./shell/src/app/layout.tsx
+
+
+./shell/src/lib/vault.ts:1078:16
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m1076 |[0m       [36mif[0m (!mirror) [36mreturn[0m { ok: [36mtrue[0m, removed: [36mfalse[0m };
+  [90m1077 |[0m       [36mif[0m (fs.existsSync(path.join(cfg.root, mirror.vaultPath))) {
+[33m[1m>[0m [90m1078 |[0m         rmSafe(path.join(cfg.root, mirror.vaultPath));
+  [90m     |[0m                [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m1079 |[0m       }
+  [90m1080 |[0m       [36mawait[0m db.vaultMirror.deleteMany({ where: { noteId } });
+  [90m1081 |[0m       [36mreturn[0m { ok: [36mtrue[0m, removed: [36mtrue[0m, error: [36mundefined[0m };
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: path.join(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  #1 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/vault/attachment/[name]/route.ts
+
+  #2 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/notes/route.ts
+
+  #3 [Server Component]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/trust-boot.ts
+    ./shell/src/app/layout.tsx
+
+
+./shell/src/lib/vault.ts:1108:41
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m1106 |[0m       [36mconst[0m folderPath = ctx.folderPaths.get(note.folderId ?? [32m""[0m) ?? [32m""[0m;
+  [90m1107 |[0m       [36mconst[0m ours = [36mawait[0m renderNoteMarkdown(note, folderPath, cfg);
+[33m[1m>[0m [90m1108 |[0m       [36mconst[0m theirs = [36mawait[0m readFileSafe(path.join(cfg.root, mirror.vaultPath));
+  [90m     |[0m                                         [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m1109 |[0m       [36mif[0m (resolution === [32m"ours"[0m) {
+  [90m1110 |[0m         writeVaultFile(path.join(cfg.root, mirror.vaultPath), ours);
+  [90m1111 |[0m         [36mawait[0m upsertMirror(noteId, mirror.vaultPath, ours, [32m"in_sync"[0m);
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: path.join(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  #1 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/vault/attachment/[name]/route.ts
+
+  #2 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/notes/route.ts
+
+  #3 [Server Component]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/trust-boot.ts
+    ./shell/src/app/layout.tsx
+
+
+./shell/src/lib/vault.ts:1110:24
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m1108 |[0m       [36mconst[0m theirs = [36mawait[0m readFileSafe(path.join(cfg.root, mirror.vaultPath));
+  [90m1109 |[0m       [36mif[0m (resolution === [32m"ours"[0m) {
+[33m[1m>[0m [90m1110 |[0m         writeVaultFile(path.join(cfg.root, mirror.vaultPath), ours);
+  [90m     |[0m                        [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m1111 |[0m         [36mawait[0m upsertMirror(noteId, mirror.vaultPath, ours, [32m"in_sync"[0m);
+  [90m1112 |[0m         [36mawait[0m db.note.update({ where: { id: noteId }, data: { vaultSyncStatus: [32m"synced"[0m ...
+  [90m1113 |[0m       } [36melse[0m [36mif[0m (resolution === [32m"theirs"[0m) {
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: path.join(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  #1 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/vault/attachment/[name]/route.ts
+
+  #2 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/notes/route.ts
+
+  #3 [Server Component]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/trust-boot.ts
+    ./shell/src/app/layout.tsx
+
+
+./shell/src/lib/vault.ts:1164:37
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m1162 |[0m   [36mconst[0m folderPath = buildFolderPaths(folders).get(note.folderId ?? [32m""[0m) ?? [32m""[0m;
+  [90m1163 |[0m   [36mconst[0m ours = [36mawait[0m renderNoteMarkdown(note, folderPath, cfg);
+[33m[1m>[0m [90m1164 |[0m   [36mconst[0m theirs = [36mawait[0m readFileSafe(path.join(cfg.root, mirror.vaultPath));
+  [90m     |[0m                                     [33m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m1165 |[0m   [36mconst[0m merge = theirs !== [36mnull[0m ? threeWayMerge(mirror.baseContent, ours, theirs) : [36mnull[0m;
+  [90m1166 |[0m   [36mreturn[0m {
+  [90m1167 |[0m     noteId,
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: path.join(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import traces:
+  #1 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/vault/attachment/[name]/route.ts
+
+  #2 [App Route]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/vault.ts
+    ./shell/src/app/api/notes/route.ts
+
+  #3 [Server Component]:
+    ./shell/src/lib/vault.ts
+    ./shell/src/lib/trust-boot.ts
+    ./shell/src/app/layout.tsx
+
+
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api
+├ ƒ /api/actions
+├ ƒ /api/actions/[id]
+├ ƒ /api/apps
+├ ƒ /api/apps/[id]
+├ ƒ /api/asr/transcribe
+├ ƒ /api/assets/[id]
+├ ƒ /api/audit
+├ ƒ /api/bookmarks
+├ ƒ /api/capture
+├ ƒ /api/folders
+├ ƒ /api/generators
+├ ƒ /api/generators/audio
+├ ƒ /api/generators/deck
+├ ƒ /api/generators/mindmap
+├ ƒ /api/graph
+├ ƒ /api/image/edit
+├ ƒ /api/image/generate
+├ ƒ /api/image/search
+├ ƒ /api/jobs
+├ ƒ /api/notes
+├ ƒ /api/notes/[id]
+├ ƒ /api/questions
+├ ƒ /api/redaction
+├ ƒ /api/search
+├ ƒ /api/settings
+├ ƒ /api/tts/speak
+├ ƒ /api/vault
+├ ƒ /api/vault/attachment/[name]
+├ ƒ /api/vault/conflict/[noteId]
+├ ƒ /api/video/understand
+├ ƒ /api/vision/describe
+├ ƒ /api/wiki/audit
+├ ƒ /api/wiki/ingest
+└ ƒ /api/wiki/query
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

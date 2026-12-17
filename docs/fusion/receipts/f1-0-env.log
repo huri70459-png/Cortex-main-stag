@@ -1,0 +1,19 @@
+date: 2026-12-17T04:32:14Z
+--- versions
+v24.23.0
+11.21.3
+1.4.5
+--- postgres
+psql (PostgreSQL) 15.20 (Debian 15.20-0+deb12u1)
+--- optional secrets (set/unset)
+E2B_API_KEY=unset
+OPENAI_API_KEY=unset
+LIBRARIAN_TRACE_TOKEN=unset
+DATABASE_URL=unset
+--- git
+826033fd66aca4ef83303ed6321938c2001c5060
+ M README.md
+?? .github/
+?? .gitignore
+?? Dashboard/
+?? PLAN.md

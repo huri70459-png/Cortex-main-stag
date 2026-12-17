@@ -1,0 +1,53 @@
+
+> nextjs_tailwind_shadcn_ts@0.2.1 test
+> node scripts/verify-phase0.mjs && node scripts/verify-phase1.mjs && node scripts/verify-phase2.mjs && node scripts/verify-phase3.mjs && node scripts/verify-phase4.mjs
+
+[PASS] 1. trust schema present — tables: AuditEvent, JobQueue, NoteRevision
+[PASS] 2. bootstrap migration idempotent — [bootstrap] notes=49 migration-revisions-created=0 skipped(already-had-one)=49; notes without migration revision: 0
+[PASS] 3. note.create audited exactly once — events: 1
+[PASS] 4. content save -> one revision + one audit event — http=200, revisions +1, audit +1, audit.revision=true, body={"id":"cmxr2kz5k0014q83ea322cz1v","title":"Verify Phase0 lif
+[PASS] 5. metadata save -> zero revisions, one audit event — http=200, revisions +0, audit +1, body={"id":"cmxr2kz5k0014q83ea322cz1v","title":"Verify Phase0 lif
+[PASS] 6. delete is recoverable (snapshot + audit) — put http=200, delete http=200, delete revisions: 1, audit events: 1, content recoverable: true
+[PASS] 7. valid REINDEX_FOLDER completes — status: done, attempts: 1
+[PASS] 8. failing job dead-letters — status: dead, lastError: REINDEX_FOLDER: folder not found (nonexistent-folder-xyz)
+[PASS] 9. retry -> visible backoff -> dead-letter — attempt1 pending+backoff=true, attempt2 pending+backoff=true, final=dead
+[PASS] 10. dedupKey folds duplicate enqueues — rows for key: 1, second.deduped: true
+[PASS] 11. never-throw dead-drops on DB failure — child exit=0, dead-drop lines 0 -> 1
+[PASS] 12. reconcile replays dead-drop and rotates file — replayed=2/2, probe=reconciled, synthetic=reconciled, rotated=true
+
+verify-phase0: 12 passed, 0 failed (of 12)
+vault root: /tmp/combo-src/vault
+[PASS] 1. vault schema present — VaultMirror table: true, Note.vaultSyncStatus: true
+[PASS] 2. full sync mirrors every note — http=200, notes=48, mirrors=48, files=48, watcher=true, reconcile=203 ms (exported 0, imported 0)
+[PASS] 3. fresh note exported with frontmatter — path=verify-phase1-roundtrip-1797482354389-e9w3vu.md, frontmatter=true, id-line=true
+[PASS] 4. no tmp leftovers from atomic writes — leftovers: 0
+[PASS] 5. disk edit imported by watcher — imported=true, disk-sync revision=true
+[PASS] 6. external .md imported as note — note="External note 1797482354389", audit=true, file removed after delete=true
+[PASS] 7. DB edit exported to disk — http=200, file updated=true
+[PASS] 8. both-sides edit -> 409 conflict state — conflict marked=true, gated http=409 err=vault-conflict, 3-way detail=true, listed=true
+[PASS] 9. resolve conflict (disk version wins) — ok=true, status=synced, disk line in db=true, audit=true, save-after=200
+[PASS] 10. three-way merge unit checks — clean=true, conflict-detected=true, one-sided=true, identical-insert=true
+[PASS] 11. delete propagation both directions — db-delete: file existed -> removed; disk-delete: note gone=true, delete revision=true
+[PASS] 12. data: URI extracted to .attachments (sha256) — file=true, .md refs attachment=true, route http=200, db keeps data URI=true
+[PASS] 13. 1,000-note reconcile < 5 s — inserted=1000, exported=1000, new files=1000, engine=833 ms (wall 893 ms), cleanup left 0 files / 0 mirrors
+
+verify-phase1: 13 passed, 0 failed (of 13)
+[PASS] 1. NoteVector sidecar schema present — table: true, cols: id,noteId,model,contentHash,dim,vector,createdAt,updatedAt
+[PASS] 2. embeddings unit checks — dim=256, L2=1, deterministic=true, cosine related=0.2855 > unrelated=0.0344, provider=shell-hash-v1, off-switch=true
+[PASS] 3. search v2 keyword mode — http=200, mode=keyword, results=9
+[PASS] 4. search v2 semantic mode — http=200, mode=semantic, results=9
+[PASS] 5. search v2 hybrid mode (not degraded) — http=200, effectiveMode=hybrid, degraded=false, provider=shell-hash-v1
+[PASS] 6. golden set: hybrid vs keyword — search recall@2 hybrid=10/10 recall@3 hybrid=10/10 keyword=10/10, MRR hybrid=0.95 keyword=1 (floor 0.9), evidence score hybrid=6.95 > keyword=6.03 (per-question never worse: true), expected-evidence misses=0
+[FAIL] 7. grounded golden answer with valid citations — refused=undefined, citations=0 all-in-evidence=false, cites expected note=undefined, keyword=false, mode=undefined
+[PASS] 8. unsupported question refuses with evidence list — refused=true, reason="the closest spans fall below the evidence thresholds", evidence spans=1
+[PASS] 9. citation validation strips fabricated markers — kept=[1,2], [9] stripped=true, [7][42] all invalid handled=true
+[FAIL] 10a. suggested questions generated + content-hash cached — generated=0 questions, cached read=14 ms (<1000), regenerated on hash change=false
+[PASS] 10b. note delete evicts question cache + vector row — sq row gone=true, vector row gone=true
+[PASS] 11. NoteVector lifecycle (coverage, sweep, hash follows content) — vectors=49/49 notes, ghost swept=true, contentHash changed on edit=true
+[PASS] 12. provider unavailable degrades to keyword-only (badged) — requested=hybrid -> answered=keyword, degraded=true, still answers=true
+[PASS] 13. rollback switches (SEARCH_MODE env + search.mode setting) — env probe=keyword, setting pinned=keyword, restored=hybrid
+[FAIL] 14. wiki.query audit events (grounded + refusal) — recent events=1, well-formed=1, grounded=false, refusal=true
+
+verify-phase2: 12 passed, 3 failed (of 15)
+failed checks: 7. grounded golden answer with valid citations, 10a. suggested questions generated + content-hash cached, 14. wiki.query audit events (grounded + refusal)
+EXIT=1
