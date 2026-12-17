@@ -19,7 +19,17 @@ V11 DEGRADED (acked S4): /api/wiki/query -> 500 named SDK config error.
 V12 PASS (worker): prod log "[jobs] worker started (interval 15 s, kinds: REINDEX_FOLDER,
   SYNC_VAULT, COMPRESS_FOLDER)". Folder-digest drain via LLM not run (provider absent).
 
-NOT RUN: V1 localStorage continuity (needs seeding + reload + key inspection),
+V1 PASS (UI level): via browser pane on prod :3000/desk — clicked "New capture",
+  typed title "F1b persistence probe 1797487000", submitted (note count 31→32,
+  captures 5→6), reloaded page: capture present in triage queue AND graph
+  (aria-label "F1b persistence probe 1797487000 — concept, 0 connections").
+  (Raw localStorage key list not inspected: browser pane has no script eval.)
+V8 (graph route): browser pane navigate /desk#/graph renders graph, 32 notes,
+  56 connections, no captured console errors.
+V10 (partial): prod favicon 200; 5 in-pane routes loaded in browser pass (previous
+  entry); 27-app launch + palette/modals not run.
+
+NOT RUN: V1 raw localStorage key inspection,
 V2 showDirectoryPicker gesture in-pane, V3 download-mode save, V4 foreign postMessage,
 V8 hash-route console matrix, V9 27 in-pane screenshots, V10 27-app launch + modals.
 Reason: these need in-page script control or AppPane interaction the available browser
