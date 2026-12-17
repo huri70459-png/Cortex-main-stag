@@ -1,0 +1,35 @@
+f1b-r2-review.log — 2026-12-17 — visual review of every R2 diff (all 27 pairs inspected)
+Instance: clean fused on 127.0.0.1:3100 via scripts/start-fused.mjs + gateway on 4319
+Method: fresh Playwright context per width; clock fixed 2026-12-07T12:00:00Z (verified in page);
+7 signal-desk.* keys cleared + reload; 31 seed notes (brain.json notes=31, desk UI 31 NOTES);
+/desk/brain.json sha256 6bb9c5f9cf0c744890a06a09eb1871dd9f41524c4a2bf2134d1d5397f9c30318 (unchanged).
+Raw and 3x3 blurred diffs computed (pixelmatch; raw thr 0.1, blurred thr 0.25).
+
+surface  width  raw%    blurred%  image inspected  classification
+deck     390    44.755  42.107    diff-deck-390.png + baseline/current  REAL: baseline on Projects tab (persisted tab state); fresh state opens Dashboard; 390 Dashboard KPI strip clipped horizontally ("VISITORS 84,96")
+deck     768    42.934  36.920    baseline/current deck-768         REAL: baseline Projects tab vs fresh Dashboard tab (content/layout state drift)
+deck     1440    0.948   0.665    diff-deck-1440.png                 REAL: live ticker KPI values and animated chart lines differ (non-deterministic deck data)
+desk     390     3.077   0.373    diff-desk-390.png                  glyph antialiasing only
+desk     768     1.793   0.135    diff-desk-768.png                  glyph antialiasing only
+desk     1440    1.944   0.202    diff-desk-1440.png                 glyph antialiasing only
+graph    390     0.293   0.000    diff-graph-390.png                 glyph + force-simulation subpixel jitter (blurred 0)
+graph    768     0.743   0.041    diff-graph-768.png                 glyph + force-simulation subpixel jitter
+graph    1440    1.107   0.086    diff-graph-1440.png                glyph + force-simulation subpixel jitter
+inbox    390     3.078   0.373    diff-inbox-390.png                 glyph antialiasing only (same view as desk)
+inbox    768     1.794   0.135    diff-inbox-768.png                 glyph antialiasing only (same view as desk)
+inbox    1440    1.946   0.202    diff-inbox-1440.png                glyph antialiasing only (same view as desk)
+librarian 390    4.868   0.380    diff-librarian-390.png             glyph antialiasing only
+librarian 768    3.441   0.372    diff-librarian-768.png             glyph antialiasing only
+librarian 1440   2.336   0.259    diff-librarian-1440.png            glyph antialiasing only
+library  390     3.031   0.282    diff-library-390.png               glyph antialiasing only
+library  768     3.611   0.200    diff-library-768.png               glyph antialiasing only
+library  1440    2.297   0.172    diff-library-1440.png              glyph antialiasing only
+memory   390     6.482   5.916    diff-memory-390.png                REAL: card order/layout differs (order shifted despite fixed clock; persisted memory order drift)
+memory   768     4.923   2.749    diff-memory-768.png                REAL: card order/layout differs (order shifted despite fixed clock)
+memory   1440    3.067   0.296    diff-memory-1440.png               glyph antialiasing only
+recall   390     4.996   0.468    diff-recall-390.png                glyph antialiasing only
+recall   768     2.433   0.500    diff-recall-768.png                glyph antialiasing only (visually verified)
+recall   1440    SIZE     —        baseline 1440x915 vs current 1440x933  REAL: sidebar "Hub: Inbox triage routine · 8 links" wraps to 2 lines
+wiki     390     SIZE     —        baseline 390x3315 vs current 390x3817    REAL: compiled page count 19 vs baseline 16 (live vault data)
+wiki     768     SIZE     —        baseline 768x2177 vs current 768x2529    REAL: compiled page count 19 vs baseline 16 (live vault data)
+wiki     1440    SIZE     —        baseline 1440x1288 vs current 1440x1523   REAL: compiled page count 19 vs baseline 16; timestamp 12/7/2026 12:00 PM vs baseline

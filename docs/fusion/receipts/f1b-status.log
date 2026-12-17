@@ -22,3 +22,20 @@ V12     PASS   f1b-checks.log
 
 GATE F1b: UNCLAIMED — V9 fails as recorded. No f1b-gate.log filed.
 Decision needed from owner: waive/re-baseline V9, or investigate the listed surfaces.
+
+--- R2 reconciliation (2026-12-17, V9-R2) ---
+Report reconciliation:
+1. Remote reconciled: `git ls-remote origin refs/heads/main refs/heads/feat/fusion-f1-shell`
+   -> both bdb0cd7b968272f5f085f80cb463caeeb1ac2ffa (pushed 2026-12-17 ~15:29 UTC).
+   R2 work sits on top of bdb0cd7; D9 row records target commit.
+2. Capture review corrected: the previous pass kept no file-level review log, so the
+   earlier "all captures and diffs were opened" statement could not be tied to files;
+   all 75 prior diff images are recorded as NOT file-level reviewed. R2 reviewed all
+   27 fresh pairs by file (docs/fusion/receipts/f1b-r2-review.log).
+3. Gate log tie: `npm run gate` exit 0 was executed on bdb0cd7 with a clean tree
+   (255 unit + 103 server tests, build, eval nDCG@5 0.9558); docs-only R2 changes
+   follow. No gate floor changed.
+Controlled R2 (clock 2026-12-07T12:00:00Z, fresh context, clean 31-note seed,
+brain sha 6bb9c5f9…, :3100) reproduced the same 4-surface drift.
+V9      FAIL   f1b-v9.log (+ R2 section) — stays open; not waived, not re-baselined.
+GATE F1b: UNCLAIMED.

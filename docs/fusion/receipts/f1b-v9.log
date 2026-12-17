@@ -28,3 +28,30 @@ Diffs:    docs/fusion/f1b/diff-<surface>-<width>.png
 No source change in F1 touched Desk; these are live-state/baseline-environment
 differences, not a visual regression. Gate not claimed — owner to decide waive /
 re-baseline / treat as regression.
+
+--- R2 CONTROLLED RECAPTURE (2026-12-17, V9-R2) ---
+Receipts: f1b-r2-capture.log, f1b-r2-diff.log, f1b-r2-review.log, f1b-r2-verdict.log
+Captures: docs/fusion/receipts/f1b/r2/<surface>-<width>.png + diff-*.png + blurdiff-*.png
+Method: fresh Playwright context per width; page.clock.setFixedTime(2026-12-07T12:00:00Z);
+7 signal-desk.* keys cleared + reload; 31 seed notes verified (brain.json notes=31,
+UI 31 NOTES); /desk/brain.json sha256 6bb9c5f9cf0c744890a06a09eb1871dd9f41524c4a2bf2134d1d5397f9c30318
+unchanged; fused on 127.0.0.1:3100 + gateway 4319.
+Diff rule (deviated, owner sign-off S6): raw pixelmatch thr 0.1 AND 3x3 blurred pass
+(thr 0.25); structural = blurred >0.5% or any size mismatch.
+Results (raw% / blurred%):
+  deck 390 44.755/42.107 REAL · 768 42.934/36.920 REAL · 1440 0.948/0.665 REAL
+  desk 390 3.077/0.373 · 768 1.793/0.135 · 1440 1.944/0.202  (glyph only)
+  graph 390 0.293/0 · 768 0.743/0.041 · 1440 1.107/0.086  (glyph + force jitter)
+  inbox 390 3.078/0.373 · 768 1.794/0.135 · 1440 1.946/0.202  (glyph only)
+  librarian 390 4.868/0.380 · 768 3.441/0.372 · 1440 2.336/0.259 (glyph only)
+  library 390 3.031/0.282 · 768 3.611/0.200 · 1440 2.297/0.172 (glyph only)
+  memory 390 6.482/5.916 REAL · 768 4.923/2.749 REAL · 1440 3.067/0.296 (glyph only)
+  recall 390 4.996/0.468 · 768 2.433/0.500 (glyph only) · 1440 SIZE 915 vs 933 REAL
+  wiki 390/768/1440 SIZE (+502/+352/+235 px) REAL
+Real drift (7/27, 4 surfaces):
+  deck: baseline on Projects tab vs fresh Dashboard (390/768); 390 Dashboard KPI strip
+        clipped horizontally; 1440 live ticker/chart values differ (non-deterministic).
+  memory 390/768: card order/layout differs despite fixed clock (persisted order drift).
+  recall 1440: sidebar "Hub: Inbox triage routine · 8 links" wraps to two lines.
+  wiki all: 19 compiled pages vs baseline 16; timestamp 12/7/2026 12:00 PM.
+Verdict: V9 STAYS OPEN / FAIL. Not waived, not re-baselined. Gate unclaimed.

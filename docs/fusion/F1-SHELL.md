@@ -259,7 +259,7 @@ V1–V10 mandatory. V11/V12 may be LOGGED-DEGRADED with owner ack (§9).
 | V6 | Origin guard preserved | foreign-Origin POST `/desk/librarian/approval/respond` → **403**. If guard silently passes → contingency C-V6 | ⬜ | ⬜ |
 | V7 | Traces auth | GET `/librarian/traces` w/o token → 401 JSON | ⬜ | ⬜ |
 | V8 | Console cleanliness | 9 hash routes + deck × 390/768/1440 in-pane: zero NEW console errors (only allowed: the baseline goals.md StrictMode abort) | ✅ PASS | `f1b-v8.log` — 30 runs, 0 page/console errors in Desk; only shell z-cdn logo blocked by allowlist |
-| V9 | Visual diff | 27 in-pane captures `f1b/<surface>-<width>.png` using AppPane FULLSCREEN (approximates baseline viewport); diff vs `baseline/*.png`: only shell-chrome/context deltas; carry-list §11 unchanged | ❌ FAIL | `f1b-v9.log` + `f1b/` — 25/27 raw >0.5% (mostly antialiasing); real drift: deck mobile tab, time-decayed memory order, wiki live count/timestamp, recall-1440 wrap |
+| V9 | Visual diff | 27 in-pane captures `f1b/<surface>-<width>.png` using AppPane FULLSCREEN (approximates baseline viewport); diff vs `baseline/*.png`: only shell-chrome/context deltas; carry-list §11 unchanged | ❌ FAIL (open) | `f1b-v9.log` + R2 (`f1b-r2-*.log`, `f1b/r2/`) — controlled recapture (clock 2026-12-07T12:00Z, 31 seed notes, brain sha unchanged): 20/27 raw-only glyph/force jitter; 7/27 real drift on 4 surfaces: deck (390/768 Projects-tab state, 390 KPI clipping, 1440 live values), memory 390/768 order, recall-1440 sidebar wrap, wiki 19 vs 16 pages. Not waived, not re-baselined |
 | V10 | Shell regression | 27 apps launch; palette/quick-switcher/settings/graph/wiki modals open; deep-link strip intact; no new errors | ✅ PASS | `f1b-v10.log` + `f1b/v10-shell.png` — 27/27 apps via palette, all modals, deep link stripped; example.com blocked by allowlist, wiki 500 = V11 |
 | V11 | z-ai provider probe | POST `/api/wiki/query` golden question → grounded answer OR honest refusal; SDK-unavailable → C-V11 | ⬜ | ⬜ |
 | V12 | Prod worker (U6) | capture → folder summary drains in prod, OR limitation logged → C-V12 | ⬜ | ⬜ |
@@ -288,12 +288,18 @@ V1–V10 mandatory. V11/V12 may be LOGGED-DEGRADED with owner ack (§9).
 | S4 | 2026-12-17 | C-V11 at suite scale: z-ai-web-dev-sdk unavailable (no `.z-ai-config`/CLI). Phase 2 checks 7/10a/14, phase 3 10/11 (502 named), phase 4 generator checks fail with the SDK config error; runnable subset green. Phase-3 "11/13" was a truncated run; full suite = 16 (14/16). G2 environment-conditional; 72/72 floor NOT lowered; re-required at F5. | §9.1 G2 | ✅ ACK 2026-12-17 huri70459-png | `f1-provider-attribution.log` + `f1a-gate-shell.log` |
 | S5 | 2026-12-17 | `verify-phase3.mjs`: 7 fake literals → runtime concatenations for push protection. Semantics preserved (check 2: 5/5/idempotent/keptBearer; check 5 green). History clean: `git log --all -- shell/.env shell/db` and `-G"sk-PROJabc123"` return nothing. | R5 | ✅ ACK 2026-12-17 huri70459-png | diff + post-edit tail (`f1a-gate-shell.log`) + history-clean log (`f1-history-clean.log`) |
 | D8 | 2026-12-17 | Staging remote = private Cortex-main-stag (head 27a0e58; commits 27a0e58/89a276c/826033f). Provenance confirmed: `git cat-file -t f7d98e9` and `65d95b4` both fail → Omni-Signal-Desk is the archival remote for pre-fusion blob citations. Name retained (owner). | target-repo clause | ✅ ACK 2026-12-17 huri70459-png | `f1-provenance.log` |
+| S6 | 2026-12-17 | V9-R2 measurement method: fresh context per width, clock fixed 2026-12-07T12:00:00Z, 7 STORE keys cleared + reload, 31 seed notes verified, brain sha unchanged, 3x3 blurred diff pass; structural = blurred >0.5% or size mismatch. V9 stays open (no waiver). | §8 V9 | owner sign-off line supplied in attached notes, message "begin" 2026-12-17 | `f1b-r2-capture.log`, `f1b-r2-diff.log`, `f1b-r2-review.log`, `f1b-r2-verdict.log` |
+| D9 | 2026-12-17 | Target commit for R2: `bdb0cd7` on `main` = `origin/main` = `origin/feat/fusion-f1-shell` (ls-remote `bdb0cd7b968272f5f085f80cb463caeeb1ac2ffa`); `npm run gate` exit 0 on bdb0cd7 clean tree. Remote reconciled; 75 prior diff images recorded as not file-level reviewed, all 27 R2 pairs reviewed by file. | §8 / D8 | owner sign-off line supplied in attached notes, message "begin" 2026-12-17 | `f1b-status.log`, `f1b-r2-review.log` |
 
 ### Owner decision (verbatim)
 
 > OWNER DECISION (2026-12-17, huri70459-png): D8 ack — Cortex-main-stag is staging, Omni-Signal-Desk is archival; name retained. S2 ack. S4 ack. S5 ack. Path B — provider-blocked checks logged, full 72/72 or explicit waiver re-required at F5.
 
 Recorded 2026-12-17 by agent from the owner's message; Path B applies (no `.z-ai-config` supplied).
+
+> OWNER SIGN-OFF (2026-12-17, huri70459-png): S6 ack. D9 ack. V9-R2 ack. Proceed V9-R2. V9 stays open; no waiver; no re-baseline.
+
+(Supplied in the owner's attached notes with message "begin", 2026-12-17.)
 
 **Floor assertion for F1:** no gate floor changes in this phase. Floors rise only at
 F4 (adapter tests) via a logged plan-change commit. Verified: ⬜ PENDING.

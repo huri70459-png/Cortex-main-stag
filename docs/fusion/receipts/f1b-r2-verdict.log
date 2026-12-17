@@ -1,0 +1,7 @@
+f1b-r2-verdict.log — 2026-12-17 — V9 re-classification under controlled method
+Controlled recapture (fresh context, clock 2026-12-07T12:00:00Z, clean 31-note seed, brain sha 6bb9c5f9…, :3100)
+reproduced the same drifts: deck (390/768 tab state + 390 clipping; 1440 live data), memory (390/768 order),
+recall-1440 (sidebar wrap), wiki (19 vs 16 compiled pages, all widths).
+20/27 diffs are raw-only (glyph antialiasing / force jitter; blurred <0.5% except recall-768 at 0.500, visually glyph-only).
+7/27 show real drift; 4 surfaces named.
+Verdict: V9 STAYS OPEN / FAIL. Not waived, not re-baselined. F1b gate UNCLAIMED.
