@@ -1,0 +1,36 @@
+f1b-r3-review.log — 2026-12-17 — Visual review of R3 diffs and captures
+=====================================================================
+[VERIFIED] Reviewer opened and inspected the images listed below from docs/fusion/receipts/f1b/r3/ and docs/fusion/baseline/ using image viewing (ReadMediaFile).
+
+All structural diff overlays (structdiff) with structural % > 0
+---------------------------------------------------------------
+[VERIFIED] Opened every structdiff except graph-390 (which has structural 0% and therefore no red structural pixels):
+  structdiff-deck-390.png, structdiff-deck-768.png, structdiff-deck-1440.png,
+  structdiff-desk-390.png, structdiff-desk-768.png, structdiff-desk-1440.png,
+  structdiff-graph-768.png, structdiff-graph-1440.png,
+  structdiff-inbox-390.png, structdiff-inbox-768.png, structdiff-inbox-1440.png,
+  structdiff-librarian-390.png, structdiff-librarian-768.png, structdiff-librarian-1440.png,
+  structdiff-library-390.png, structdiff-library-768.png, structdiff-library-1440.png,
+  structdiff-memory-390.png, structdiff-memory-768.png, structdiff-memory-1440.png,
+  structdiff-recall-390.png, structdiff-recall-768.png, structdiff-recall-1440.png,
+  structdiff-wiki-390.png, structdiff-wiki-768.png, structdiff-wiki-1440.png.
+[VERIFIED] Observations: desk/inbox/graph/librarian/library overlays show isolated glyph-edge or force-jitter pixels only, no block-sized regions. deck overlays show whole-tab/content difference (baseline Projects vs fresh Dashboard) at 390/768 and live KPI/chart values at 1440. memory overlays show the scrolled-vs-top list region and detail text. wiki overlays show the extra 3 pages, Goals block, extra touched-note rows and timestamp. recall overlays show glyph edges and the 2-line hub wrap at 1440.
+
+The 4 R2 size-mismatch pairs, baseline vs R3 side by side
+---------------------------------------------------------
+[VERIFIED] recall-1440: baseline 1440x915 vs R3 1440x915. Baseline hub label one line; R3 wraps to two lines in the sidebar; otherwise identical layout/content. No clipping/overlap.
+[VERIFIED] wiki-390: baseline 390x3315 vs R3 390x3315. R3 shows "19 PAGES · 19 COMPILED", extra Signal-Desk project/Clients project/Content project rows, Goals section, 28 notes touched, timestamp 12:00 PM; baseline shows 16 pages, 23 notes, 01:37 PM.
+[VERIFIED] wiki-768: baseline 768x2177 vs R3 768x2177. Same content delta as wiki-390 (19 pages, Goals section, 28 notes, 12:00 PM); layout aligned after viewport-only fix.
+[VERIFIED] wiki-1440: baseline 1440x1288 vs R3 1440x1288. Same content delta; both show Weekly digest in right pane and sidebar; no new clipping.
+
+Sampled full captures per surface (baseline and/or R3)
+-----------------------------------------------------
+[VERIFIED] deck: baseline/deck-390.png, r3/deck-390.png, baseline/deck-1440.png, r3/deck-1440.png — baseline narrow widths on Projects tab (persisted state); R3 Dashboard; deck-1440 live KPI values differ (Visitors 84,997 vs 84,965; Revenue $845,239 vs $845,125).
+[VERIFIED] memory: baseline/memory-390.png, r3/memory-390.png, baseline/memory-768.png, r3/memory-768.png, baseline/memory-1440.png, r3/memory-1440.png — baseline 390/768 scrolled; R3 fresh top; baseline/R3 1440 same list/detail with timestamp drift.
+[VERIFIED] recall: baseline/recall-768.png, r3/recall-768.png, baseline/recall-1440.png, r3/recall-1440.png — layout/content identical; glyph edges; 1440 hub label wraps.
+[VERIFIED] desk/inbox/graph/librarian/library/wiki: sampled captures reviewed in R3 (desk-1440, inbox-1440, graph-1440, librarian-1440, library-1440, wiki-390/768/1440 baseline and R3) — no new overlap, clipping, covered controls or low-contrast findings beyond the Appendix A carry-list (deck label clipping at all widths; deck narrow tab clipping).
+[VERIFIED] Integrity: all 27 R3 captures non-blank and same dimensions as baseline; 26/27 have zero console errors and 27/27 zero page errors.
+
+Conclusion
+----------
+[VERIFIED] No new visual regression found. All observed differences are accounted for in f1b-r3-dispositions.log and classified in f1b-r3-table.log (context/data/renderer/jitter). Carry-list unchanged.

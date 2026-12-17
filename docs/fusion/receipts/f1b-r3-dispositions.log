@@ -1,0 +1,46 @@
+f1b-r3-dispositions.log — 2026-12-17 — Per-drift DOM/source dispositions
+=====================================================================
+[VERIFIED] DOM/source probes run against 127.0.0.1:3100 with fresh contexts, 7 STORE keys reset, clock pinned 2026-12-07T12:00:00Z, brain sha 6bb9c5f9cf0c744890a06a09eb1871dd9f41524c4a2bf2134d1d5397f9c30318. Raw output: /tmp/pw/r3-dom.json.
+
+1. Deck (deck-390, deck-768, deck-1440) — capture context / live data
+--------------------------------------------------------------------
+[VERIFIED] Fresh state DOM (/desk/CORTEX-ULTRON.html): activeSec="overview", activeText="Dashboard", tabs on=["overview"]; localStorage keys only signal-desk.threads.v1, signal-desk.review.v1.
+[VERIFIED] Coded default: public/CORTEX-ULTRON.html:596 marks the Dashboard tab `class="tab on"` with `data-sec="overview"` (inside <nav id="tabs"> at line 595).
+[VERIFIED] Baseline deck-390 and deck-768 show the Projects tab active (Delivery Timeline / Task Manager), i.e. persisted interactive tab state, not the coded default. R3 fresh-context captures show Dashboard.
+[VERIFIED] deck-1440 baseline and R3 are both Dashboard; both show live-feed values that differ: Visitors 84,997 (baseline) vs 84,965 (R3); Revenue $845,239 vs $845,125. The deck uses a live timer and Date.now() for feed updates (public/CORTEX-ULTRON.html:1064 Date.now(), ~1507 liveTimer=setInterval); baseline was captured at a different wall-clock time (13:37 local) than the pinned R3 clock (12:00 local / 12:00Z).
+[VERIFIED] Classification: context/data delta (allowed by D9), not a shell/desk regression. Deck-390 label clipping is already in the Appendix A carry-list (carried; not new).
+
+2. Memory (memory-390, memory-768, memory-1440) — scrolled baseline / clock-derived timestamp
+------------------------------------------------------------------------------------------
+[VERIFIED] Fresh DOM (memory-390, memory-768): 31 memories; identicalAcrossReload=true for both widths.
+[VERIFIED] Fresh DOM top order (both widths): 1 Inbox triage routine (Vivid·8 links·Today); 2 Second brain architecture (Vivid·8 links·Yesterday); 3 Pricing & playbook (Vivid·7 links·5h ago); 4 Reputation Builder (Vivid·7 links·1d ago); 5 Apex HVAC (Vivid·6 links·Today); 6 Weekly review (Vivid·6 links·2d ago); 7 CLAUDE.md — the router (Warm·4 links·4h ago); 8 Apex — monthly report; 9 VIDEO — script outline; 10 Skill Suite; then 11..31.
+[VERIFIED] Baseline memory-390 is scrolled: its visible rows match fresh DOM positions 21–27 in exact order:
+  21 Apex — intake call, 12 Nov; 22 Offer ladder; 23 YouTube channel; 24 Source capture; 25 Decision — markdown over a database; 26 Question — what makes a note done?; 27 Raw idea — arguments need receipts.
+[VERIFIED] Baseline memory-768 is scrolled: its visible rows match fresh DOM positions 16–24 in exact order:
+  16 Argument map (partial top row: "A claim, its receipts, and the strongest objection it survives."); 17 Northwind — scope note; 18 Graph hygiene; 19 Decision — local-first, sync later; 20 Spaced recall; 21 Apex — intake call, 12 Nov; 22 Offer ladder; 23 YouTube channel; 24 Source capture.
+[VERIFIED] Therefore the blueprint's "DOM order == baseline order" check holds for the baseline's visible rows (contiguous DOM slices 21–27 and 16–24), not for the fresh top-10: the baseline screenshots were taken with the list scrolled, not at top. Order is strength-sorted and deterministic under seed+clock (labels Today/Yesterday/1w ago are seed-relative; reload-stable).
+[VERIFIED] memory-1440: baseline and R3 both show fresh top list and CLAUDE.md detail; baseline updated timestamp 2026-12-07T07:36:54.542Z vs R3 2026-12-07T08:00:00Z (pinned clock) — clock-derived detail text, plus glyph-metric drift.
+[VERIFIED] Classification: context (scroll position / clock-derived timestamp) + renderer glyph delta; no content/order regression.
+
+3. Wiki (wiki-390, wiki-768, wiki-1440) — data/context delta (19 vs 16 pages)
+----------------------------------------------------------------------------
+[VERIFIED] Baseline images show "16 PAGES · 16 COMPILED", "23 notes touched in the last seven days", compiled 12/7/2026 01:37 PM.
+[VERIFIED] R3 DOM/images show header "19 PAGES · 19 COMPILED", "28 notes touched in the last seven days", compiled 12/7/2026 12:00 PM.
+[VERIFIED] R3 page titles (19): Weekly digest; Signal-Desk project; Clients project; Content project; Inbox triage routine; Second brain architecture; Apex HVAC; Reputation Builder; Markdown over a database; Weekly review; Graph hygiene; Link density; Northwind Studio; Argument map; Skill Suite; Links beat tags; Decision — markdown over a database; Decision — local-first, sync later; Decision — links beat tags.
+[VERIFIED] Extra 3 pages vs baseline: Signal-Desk project, Clients project, Content project — generated from goals (public/vault/goals.md; Goals section visible in R3 wiki-768/1440, absent from baseline). src/lib/goals.ts:7,60 names public/vault/goals.md as the goals artifact.
+[VERIFIED] Extra 5 "touched" notes vs baseline (28 vs 23): Graph hygiene, Offer ladder, Decision — local-first, sync later, YouTube channel, Source capture — the seed's "1w ago" boundary notes included because the pinned clock makes updatedAt == now-7d; a real clock a few ms later excludes them.
+[VERIFIED] Wiki cache key: src/lib/wiki.ts:34 WIKI_KEY="signal-desk.wiki.v1"; not one of the 7 reset STORE keys, but fresh context starts without it. DOM: wikiCachePresent=true, wikiCacheCount=19, identicalAcrossReload=true.
+[VERIFIED] Classification: data/context delta (goals-derived pages + 7-day boundary + compile timestamp), not a regression.
+
+4. Recall (recall-390, recall-768, recall-1440) — renderer font metrics / wrap
+-----------------------------------------------------------------------------
+[VERIFIED] recall-1440: baseline sidebar hub label "Hub: Inbox triage routine · 8 links" is one line; R3 wraps to two lines. Measured DOM: text width 185 px constrained box, height 36 px, lineHeight 18 px -> 2 lines; font "Inter Variable" 12px. Natural nowrap width ~187 px (r3-textw.mjs) vs 185 px available -> 2 px hairline wrap. Sidebar/button/divider geometry identical (divider x=251 in both baseline and R3 images; sidebar width 252 px). Page dimensions remain 1440x915 in both (R2 fullPage mismatch fixed).
+[VERIFIED] recall-390 (struct 0.392%) and recall-768 (struct 0.553%) show no block movement; visual comparison shows identical layout/content and glyph-edge shifts only. recall-768 is 0.053 pp above the 0.5% structural guide (R2 3x3-blur method gave 0.500); R3 uses sharp blur(2) + max-channel delta >32 (r3-diff.mjs:10,23-28). Explained renderer/glyph metric delta; no new overlap/clipping/low contrast.
+[VERIFIED] Classification: renderer glyph-metric delta (allowed by D9); no regression.
+
+5. Other surfaces (desk, inbox, graph, librarian, library)
+---------------------------------------------------------
+[VERIFIED] desk/inbox (all widths) structural 0.178–0.397%: glyph-edge antialias drift only; no block moves.
+[VERIFIED] graph (all widths) structural 0–0.1%: isolated force-simulation subpixel jitter dots; no node/label layout change.
+[VERIFIED] librarian/library (all widths) structural 0.115–0.364%: glyph-edge antialias drift only.
+[VERIFIED] Classification: renderer/antialias (and force-jitter for graph); no regression.

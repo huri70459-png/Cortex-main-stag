@@ -1,0 +1,44 @@
+f1b-r3-capture.log — 2026-12-17 — Controlled Playwright recapture (27 surface-pairs)
+=====================================================================
+[VERIFIED] Command: node /tmp/pw/r3-capture.mjs (Playwright core 1.66.0, Chrome for Testing 156.0.8078.4, headless).
+[VERIFIED] Base: http://127.0.0.1:3100. Output directory: docs/fusion/receipts/f1b/r3/.
+[VERIFIED] Method per pair: fresh context -> viewport exact baseline width x height, deviceScaleFactor 1 -> setFixedTime 2026-12-07T12:00:00Z -> visit /desk/#/desk, clear 7 STORE keys, reload -> navigate target route -> settle -> scrollTo(0,0) -> screenshot fullPage:false.
+[VERIFIED] Routes: deck = /desk/CORTEX-ULTRON.html; all others = /desk/#/<surface> (desk, graph, memory, inbox, library, recall, librarian, wiki).
+[VERIFIED] Capture dimensions: 27/27 equal baseline dimensions; 0 size mismatches.
+[VERIFIED] Integrity: 27/27 nonBlank=true; tonal min..max ranges 3..237 (graph-390) to 11..255 (deck-1440) — no blank or all-white/black images.
+[VERIFIED] Console/page errors: pageErrors 0 on all 27; consoleErrors 0 on 26/27, consoleErrors 1 on deck-390 ("Failed to load resource: the server responded with a status of 404 (Not Found)"); failed-request count 2 per pair (capture script records count only; no page errors).
+
+Per-pair capture table
+----------------------
+| pair | px | route | consoleErr | pageErr | failed |
+|---|---|---|---|---|---|
+| deck-390 | 390x950 | /desk/CORTEX-ULTRON.html | 1 | 0 | 2 |
+| deck-768 | 768x1130 | /desk/CORTEX-ULTRON.html | 0 | 0 | 2 |
+| deck-1440 | 1440x1006 | /desk/CORTEX-ULTRON.html | 0 | 0 | 2 |
+| desk-390 | 390x2539 | #/desk | 0 | 0 | 2 |
+| desk-768 | 768x2500 | #/desk | 0 | 0 | 2 |
+| desk-1440 | 1440x1232 | #/desk | 0 | 0 | 2 |
+| graph-390 | 390x844 | #/graph | 0 | 0 | 2 |
+| graph-768 | 768x1024 | #/graph | 0 | 0 | 2 |
+| graph-1440 | 1440x900 | #/graph | 0 | 0 | 2 |
+| inbox-390 | 390x2539 | #/inbox | 0 | 0 | 2 |
+| inbox-768 | 768x2500 | #/inbox | 0 | 0 | 2 |
+| inbox-1440 | 1440x1232 | #/inbox | 0 | 0 | 2 |
+| librarian-390 | 390x5685 | #/librarian | 0 | 0 | 2 |
+| librarian-768 | 768x4324 | #/librarian | 0 | 0 | 2 |
+| librarian-1440 | 1440x3441 | #/librarian | 0 | 0 | 2 |
+| library-390 | 390x1922 | #/library | 0 | 0 | 2 |
+| library-768 | 768x2407 | #/library | 0 | 0 | 2 |
+| library-1440 | 1440x2356 | #/library | 0 | 0 | 2 |
+| memory-390 | 390x844 | #/memory | 0 | 0 | 2 |
+| memory-768 | 768x1024 | #/memory | 0 | 0 | 2 |
+| memory-1440 | 1440x900 | #/memory | 0 | 0 | 2 |
+| recall-390 | 390x868 | #/recall | 0 | 0 | 2 |
+| recall-768 | 768x1024 | #/recall | 0 | 0 | 2 |
+| recall-1440 | 1440x915 | #/recall | 0 | 0 | 2 |
+| wiki-390 | 390x3315 | #/wiki | 0 | 0 | 2 |
+| wiki-768 | 768x2177 | #/wiki | 0 | 0 | 2 |
+| wiki-1440 | 1440x1288 | #/wiki | 0 | 0 | 2 |
+
+[VERIFIED] Meta source: /tmp/pw/r3-meta.json (27 entries, sha 6bb9c5f9...).
+[VERIFIED] Capture files copied additively to docs/fusion/baseline-pw/ (27 PNGs); archival docs/fusion/baseline/ untouched.

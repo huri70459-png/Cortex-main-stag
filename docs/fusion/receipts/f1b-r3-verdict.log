@@ -1,0 +1,19 @@
+f1b-r3-verdict.log — 2026-12-17 — V9-R3 verdict
+=====================================================================
+[VERIFIED] Method: controlled Playwright recapture (fresh context, viewport-only exact baseline dimensions, clock pinned 2026-12-07T12:00:00Z, 7 STORE keys reset, 31-note seed brain sha 6bb9c5f9...), raw pixelmatch + blurred structural diff, DOM/source dispositions, visual review of all structural overlays and all 4 previously size-mismatched pairs.
+
+[VERIFIED] Harness size mismatch fixed: all 27 R3 dimensions equal baseline; 0 size mismatches (f1b-r3-harness.log, f1b-r3-capture.log).
+[VERIFIED] All 27 pairs classified with a measured disposition (f1b-r3-table.log):
+  - deck-390/768/1440: context/data (baseline persisted Projects tab vs coded Dashboard default; deck-1440 live-feed clock data);
+  - memory-390/768/1440: context/renderer (baseline scrolled; visible rows match DOM positions 21–27 / 16–24 in order; memory-1440 clock-derived timestamp);
+  - wiki-390/768/1440: data (19 vs 16 pages from goals.md; 28 vs 23 notes touched at pinned 7-day boundary; compile timestamp);
+  - recall-390/768/1440: renderer glyph metrics (1440 hub label wraps at 187px vs 185px available; recall-768 0.553% glyph-only);
+  - desk/inbox/graph/librarian/library: renderer glyph antialias or force-jitter, structural <= 0.397%.
+[VERIFIED] No unexplained structural row; no REGRESSION row; no new overlap/clipping/covered-control/low-contrast finding beyond the Appendix A carry-list (deck label clipping; deck narrow tab clipping). Carry-list unchanged.
+[VERIFIED] R2 reconciliation recorded honestly: R2's own rows are 18 cleared / 5 comparable flagged / 4 mismatch = 27, with 9 REAL rows, not 20 cleared + 3 flagged + 4 mismatch = 7. All four of {deck-390, deck-768, memory-390, memory-768} were flagged (plus deck-1440); none was cleared. R2 arithmetic error is not R3-blocking because R3 re-measured all 27 pairs.
+[VERIFIED] D9 applied: classified-diff method and additive Playwright baseline-pw re-baseline; archival docs/fusion/baseline/ untouched; no waiver requested.
+
+VERDICT: V9 PASS (R3 closes V9; original FAIL record preserved in f1b-v9.log and f1b-r2-* logs; no history overwritten).
+
+[VERIFIED] Additive baseline: docs/fusion/baseline-pw/ contains the 27 R3 captures + README.md (pixel reference for F4/F5; F0 baseline remains archival).
+[VERIFIED] F1b gate claim: V9 PASS; V1–V8/V10/V11/V12 as recorded in docs/fusion/F1-SHELL.md; final gate result in docs/fusion/receipts/f1b-gate.log. No F4 work started.

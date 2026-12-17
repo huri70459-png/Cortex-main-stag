@@ -1,0 +1,62 @@
+f1b-r3-harness.log — 2026-12-17 — Capture-harness size mismatch fix and preflight
+=====================================================================
+[VERIFIED] Cause of R2 size mismatch: R2 used fullPage screenshots, so 4 pairs produced document-height images that differed from the archival baseline PNG dimensions:
+  recall-1440: baseline 1440x915, R2 1440x933
+  wiki-390:    baseline 390x3315, R2 390x3817
+  wiki-768:    baseline 768x2177, R2 768x2529
+  wiki-1440:   baseline 1440x1288, R2 1440x1523
+[VERIFIED] R3 harness fix (/tmp/pw/r3-capture.mjs:14-17,29-30,61-64):
+  - read each docs/fusion/baseline/<surface>-<width>.png IHDR width/height;
+  - create a fresh Playwright context with viewport = exact baseline width x height, deviceScaleFactor 1;
+  - after route load, window.scrollTo(0, 0), wait 200 ms, screenshot with fullPage:false.
+[VERIFIED] Result: all 27 R3 capture dimensions equal the archival baseline dimensions (0 size mismatches; see f1b-r3-capture.log).
+[VERIFIED] docs/fusion/baseline/ was not modified (28 files; git status clean for baseline/).
+
+Clock and seed
+--------------
+[VERIFIED] Clock pinned before navigation: page.clock.setFixedTime(new Date('2026-12-07T12:00:00Z')) (r3-capture.mjs:11,33).
+[VERIFIED] Fresh browser context per surface-pair; reset 7 STORE keys via localStorage.removeItem then reload (r3-capture.mjs:8,30-38):
+  signal-desk.v1, signal-desk.vault.v1, signal-desk.threads.v1, signal-desk.review.v1, signal-desk.memory.v1, signal-desk.ledger.v1, signal-desk.search.log.v1.
+[VERIFIED] Seed source: /desk/brain.json, 22174 bytes, sha256 6bb9c5f9cf0c744890a06a09eb1871dd9f41524c4a2bf2134d1d5397f9c30318; Memory DOM count = 31 (r3-dom.json memory-390.count=31, memory-768.count=31).
+[VERIFIED] Note: signal-desk.v1 is not written on a read-only fresh load; the 31 notes load from the seed brain. No seed mutation was made.
+[VERIFIED] Page state clock readback under the pin: 2026-12-07T12:00:00.000Z.
+
+Settle waits (r3-capture.mjs:34-62)
+-----------------------------------
+[VERIFIED] Initial /desk/#/desk load 1800 ms -> reset keys -> reload 2200 ms.
+[VERIFIED] deck route /desk/CORTEX-ULTRON.html: 2500 ms after domcontentloaded.
+[VERIFIED] graph #/graph: 3200 ms; other SPA surfaces: 2400 ms; then scrollTo(0,0) + 200 ms.
+
+Dimension table (baseline | R2 | R3)
+------------------------------------
+| pair | baseline | R2 | R3 | verdict |
+|---|---|---|---|---|
+| deck-390 | 390x950 | 390x950 | 390x950 | match |
+| deck-768 | 768x1130 | 768x1130 | 768x1130 | match |
+| deck-1440 | 1440x1006 | 1440x1006 | 1440x1006 | match |
+| desk-390 | 390x2539 | 390x2539 | 390x2539 | match |
+| desk-768 | 768x2500 | 768x2500 | 768x2500 | match |
+| desk-1440 | 1440x1232 | 1440x1232 | 1440x1232 | match |
+| graph-390 | 390x844 | 390x844 | 390x844 | match |
+| graph-768 | 768x1024 | 768x1024 | 768x1024 | match |
+| graph-1440 | 1440x900 | 1440x900 | 1440x900 | match |
+| inbox-390 | 390x2539 | 390x2539 | 390x2539 | match |
+| inbox-768 | 768x2500 | 768x2500 | 768x2500 | match |
+| inbox-1440 | 1440x1232 | 1440x1232 | 1440x1232 | match |
+| librarian-390 | 390x5685 | 390x5685 | 390x5685 | match |
+| librarian-768 | 768x4324 | 768x4324 | 768x4324 | match |
+| librarian-1440 | 1440x3441 | 1440x3441 | 1440x3441 | match |
+| library-390 | 390x1922 | 390x1922 | 390x1922 | match |
+| library-768 | 768x2407 | 768x2407 | 768x2407 | match |
+| library-1440 | 1440x2356 | 1440x2356 | 1440x2356 | match |
+| memory-390 | 390x844 | 390x844 | 390x844 | match |
+| memory-768 | 768x1024 | 768x1024 | 768x1024 | match |
+| memory-1440 | 1440x900 | 1440x900 | 1440x900 | match |
+| recall-390 | 390x868 | 390x868 | 390x868 | match |
+| recall-768 | 768x1024 | 768x1024 | 768x1024 | match |
+| recall-1440 | 1440x915 | 1440x933 MISMATCH | 1440x915 | fixed in R3 |
+| wiki-390 | 390x3315 | 390x3817 MISMATCH | 390x3315 | fixed in R3 |
+| wiki-768 | 768x2177 | 768x2529 MISMATCH | 768x2177 | fixed in R3 |
+| wiki-1440 | 1440x1288 | 1440x1523 MISMATCH | 1440x1288 | fixed in R3 |
+
+[VERIFIED] R2 dimension source: docs/fusion/receipts/f1b-r2-capture.log; baseline dimensions read from PNG IHDR headers in this session.

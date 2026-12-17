@@ -1,0 +1,51 @@
+f1b-gate.log — 2026-12-17T18:21Z — F1b final gate (R3 closure)
+=====================================================================
+[VERIFIED] Exact code commit gated: a57b70489eed7cacff0a3a1416b13d5e262cb730 (branch feat/fusion-f1-shell; docs-only working tree at gate time; no code files changed in R3).
+[VERIFIED] Command: npm run gate (tsc -b --pretty false && vitest run --reporter=dot && node --test server/__tests__/*.test.mjs && vite build && npm run eval).
+[VERIFIED] Exit status: 0. Duration ~28.8 s.
+[VERIFIED] Floors: vitest 26 files / 255 tests passed (floor >=255); server node --test 103 pass / 0 fail (floor >=103); vite build green; eval nDCG@5 0.9558 (>=0.90), recall@5 0.9333 (>=0.78), recall@10 0.9444 (>=0.90).
+
+Docs-only assertion (10.3)
+--------------------------
+[VERIFIED] git diff --name-only | grep -v '^docs/fusion/' -> 0 files (only docs/fusion/** changed/untracked).
+[VERIFIED] docs/fusion/baseline/ diff vs HEAD: empty (0 modified/untracked; 28 archival files untouched). deck-390.png sha256 matches HEAD: 1bacda9c914fd0a46eb7ed3dd4093f7ab1fd012239485596c914b2f59e3e41d4.
+
+Verbatim output excerpts (full log captured at /tmp/pw/f1b-gate.out, 199 lines)
+------------------------------------------------------------------------------
+> cortex-signal-desk@0.1.0 gate
+> tsc -b --pretty false && vitest run --reporter=dot && node --test server/__tests__/*.test.mjs && vite build && npm run eval
+
+judged queries: 60
+nDCG@5     0.9558  (gate 0.90)
+recall@5   0.9333  (gate 0.78)
+recall@10  0.9444  (gate 0.90)
+
+ Test Files  26 passed (26)
+      Tests  255 passed (255)
+   Start at  18:20:42
+   Duration  16.13s (transform 635ms, setup 0ms, collect 1.83s, tests 6.00s, environment 4ms, prepare 2.48s)
+
+ℹ suites 7
+ℹ pass 103
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1443.269678
+
+vite v6.4.6 building for production...
+✓ 1645 modules transformed.
+✓ built in 3.33s
+
+judged queries: 60
+nDCG@5     0.9558  (gate 0.90)
+recall@5   0.9333  (gate 0.78)
+recall@10  0.9444  (gate 0.90)
+
+ ✓ src/lib/__tests__/eval.test.ts > relevance eval gate > meets the nDCG@5, recall@5 and recall@10 gates 0ms
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  18:21:04
+   Duration  544ms (transform 100ms, setup 0ms, collect 190ms, tests 5ms, environment 0ms, prepare 101ms)
+
+[VERIFIED] No failing or skipped tests. No new console/page errors from R3 captures except the benign deck-390 resource 404 noted in f1b-r3-capture.log (zero page errors across 27).

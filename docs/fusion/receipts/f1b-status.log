@@ -39,3 +39,30 @@ Controlled R2 (clock 2026-12-07T12:00:00Z, fresh context, clean 31-note seed,
 brain sha 6bb9c5f9…, :3100) reproduced the same 4-surface drift.
 V9      FAIL   f1b-v9.log (+ R2 section) — stays open; not waived, not re-baselined.
 GATE F1b: UNCLAIMED.
+
+--- R3 owner ack (2026-12-17, V9-R3 blueprint §2) ---
+Push reconciliation: review appendix landed as additive commit a57b704 on bf7d8d9 (no amend, no force-push; architect-approved — preserves the SHA cited in all R2 receipts). ls-remote verified both branches = a57b704.
+
+--- R3 closure (2026-12-17, V9-R3 Path C) ---
+Path C selected by owner (2026-12-17); owner acks S6/D9 recorded in F1-SHELL.md §9.
+Controlled R3 recapture at 127.0.0.1:3100 (clock 2026-12-07T12:00:00Z, fresh context,
+31 seed notes, brain sha 6bb9c5f9..., viewport exact baseline dims, fullPage:false):
+27/27 captures match baseline dimensions (0 size mismatches); 27/27 non-blank.
+All 27 pairs dispositioned (f1b-r3-table.log): deck 3 context/data (Projects tab
+persisted in baseline; fresh Dashboard default public/CORTEX-ULTRON.html:596; 1440
+live feed values), memory 3 context/renderer (baseline 390/768 scrolled; visible
+rows equal DOM positions 21-27 / 16-24 in order; 1440 clock-derived timestamp),
+wiki 3 data (19 vs 16 pages incl. goals-derived pages; 28 vs 23 touched; timestamp),
+recall 3 renderer (1440 hub label 2-line wrap 187px vs 185px; 768 glyph-only 0.553%),
+desk/inbox/graph/librarian/library renderer/jitter (structural <=0.397%).
+No unexplained structural row; no REGRESSION; carry-list unchanged.
+R2 reconciliation: R2's own rows are 18 cleared + 5 comparable flagged
+(deck-390/768/1440, memory-390/768) + 4 size mismatches (recall-1440, wiki-390/768/1440)
+= 27 (9 REAL), not 20 cleared + 3 flagged + 4 mismatch = 7. All four of {deck-390,
+deck-768, memory-390, memory-768} were flagged; none was cleared.
+V9      PASS   f1b-v9.log (+ R2/R3 sections) + f1b-r2-*.log + f1b-r3-*.log
+Additive baseline: docs/fusion/baseline-pw/ (27 captures + README.md); F0 baseline untouched.
+Gate: npm run gate exit 0 at code commit a57b704 (255 unit + 103 server tests, build,
+eval nDCG@5 0.9558 / recall@5 0.9333 / recall@10 0.9444) — f1b-gate.log.
+GATE F1b: CLAIMED — V1-V12 green or degraded-acked (V11 owner-acked S4; V12 worker
+limitation logged); V9 closed by R3 PASS. Docs-only closure commit follows; no F4.

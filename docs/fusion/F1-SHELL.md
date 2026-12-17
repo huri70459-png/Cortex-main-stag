@@ -20,7 +20,7 @@ Expected values below are contracts, not results. Deviations go to §9 with owne
 | Canonical origin | `http://127.0.0.1:3000` (decision D1) |
 | Owner | huri70459-png |
 | Started | ⬜ PENDING `<date>` |
-| Gate status | F1-0 ⬜ · F1a ⬜ · F1b ⬜ |
+| Gate status | F1-0 ⬜ · F1a ⬜ · F1b ✅ PASS (R3) |
 
 Reproduce this record (final as-built sequence; run order matters):
 
@@ -255,14 +255,14 @@ V1–V10 mandatory. V11/V12 may be LOGGED-DEGRADED with owner ack (§9).
 | V2 | Vault FS mode | `showDirectoryPicker` opens with user gesture in-pane; import + write-back work. If blocked → contingency C-V2 | ✅ PASS (picker stubbed at browser API) | `f1b-v2.log` + `f1b/v2-picker-state.png` — `f1b-vault`, 2 notes in state |
 | V3 | Download fallback | download-mode save produces a file (allow-downloads proven) | ✅ PASS | `f1b-v3.log` — `signal-desk-backup-2026-12-17.json`, valid export JSON |
 | V4 | Deck (I2) | drawer telemetry live; `CORTEX-ULTRON.html` sha unchanged vs §5.4; foreign postMessage rejected (fromParent) | ✅ PASS (guard rejects silently, no console warning) | `f1b-v4.log` + `f1b/v4-*.png` — foreign ignored, same-origin accepted; sha `7e0c25ea…` unchanged |
-| V5 | SSE through Next | `curl -sN` on `/telemetry` + `/desk/telemetry` streams incrementally; gateway kill → EventSource reconnects | ⬜ | ⬜ |
-| V6 | Origin guard preserved | foreign-Origin POST `/desk/librarian/approval/respond` → **403**. If guard silently passes → contingency C-V6 | ⬜ | ⬜ |
-| V7 | Traces auth | GET `/librarian/traces` w/o token → 401 JSON | ⬜ | ⬜ |
+| V5 | SSE through Next | `curl -sN` on `/telemetry` + `/desk/telemetry` streams incrementally; gateway kill → EventSource reconnects | ✅ PASS | `f1b-checks.log` — `/telemetry` and `/desk/telemetry` stream `retry: 3000` + SYSTEM_PERFORMANCE/AGENT_TASK_UPDATE frames |
+| V6 | Origin guard preserved | foreign-Origin POST `/desk/librarian/approval/respond` → **403**. If guard silently passes → contingency C-V6 | ✅ PASS | `f1b-checks.log` — foreign-Origin POST → 403 |
+| V7 | Traces auth | GET `/librarian/traces` w/o token → 401 JSON | ✅ PASS | `f1b-checks.log` — GET no token → 401 JSON |
 | V8 | Console cleanliness | 9 hash routes + deck × 390/768/1440 in-pane: zero NEW console errors (only allowed: the baseline goals.md StrictMode abort) | ✅ PASS | `f1b-v8.log` — 30 runs, 0 page/console errors in Desk; only shell z-cdn logo blocked by allowlist |
-| V9 | Visual diff | 27 in-pane captures `f1b/<surface>-<width>.png` using AppPane FULLSCREEN (approximates baseline viewport); diff vs `baseline/*.png`: only shell-chrome/context deltas; carry-list §11 unchanged | ❌ FAIL (open) | `f1b-v9.log` + R2 (`f1b-r2-*.log`, `f1b/r2/`) — controlled recapture (clock 2026-12-07T12:00Z, 31 seed notes, brain sha unchanged): 20/27 raw-only glyph/force jitter; 7/27 real drift on 4 surfaces: deck (390/768 Projects-tab state, 390 KPI clipping, 1440 live values), memory 390/768 order, recall-1440 sidebar wrap, wiki 19 vs 16 pages. Not waived, not re-baselined |
+| V9 | Visual diff | 27 in-pane captures `f1b/<surface>-<width>.png` using AppPane FULLSCREEN (approximates baseline viewport); diff vs `baseline/*.png`: only shell-chrome/context deltas; carry-list §11 unchanged | ✅ PASS (R3 closes V9; original FAIL preserved) | `f1b-v9.log` (original FAIL + R2 + R3 sections) + `f1b-r2-*.log`/`f1b/r2/` + `f1b-r3-*.log`/`f1b/r3/` — R3 controlled recapture at :3100 (clock 2026-12-07T12:00Z, 31 seed notes, brain sha unchanged, viewport-only exact baseline dims: 0 size mismatches, 27/27 dispositioned): deck 3 context/data, memory 3 context/renderer, wiki 3 data, recall 3 renderer, other 15 renderer/jitter; no unexplained structural row; carry-list §11 unchanged; additive baseline `baseline-pw/` |
 | V10 | Shell regression | 27 apps launch; palette/quick-switcher/settings/graph/wiki modals open; deep-link strip intact; no new errors | ✅ PASS | `f1b-v10.log` + `f1b/v10-shell.png` — 27/27 apps via palette, all modals, deep link stripped; example.com blocked by allowlist, wiki 500 = V11 |
-| V11 | z-ai provider probe | POST `/api/wiki/query` golden question → grounded answer OR honest refusal; SDK-unavailable → C-V11 | ⬜ | ⬜ |
-| V12 | Prod worker (U6) | capture → folder summary drains in prod, OR limitation logged → C-V12 | ⬜ | ⬜ |
+| V11 | z-ai provider probe | POST `/api/wiki/query` golden question → grounded answer OR honest refusal; SDK-unavailable → C-V11 | ✅ DEGRADED-LLM (owner-acked S4) | `f1b-checks.log` — `/api/wiki/query` → 500 named SDK config error; S4 ack (2026-12-17); re-required at F5 |
+| V12 | Prod worker (U6) | capture → folder summary drains in prod, OR limitation logged → C-V12 | ✅ PASS (worker started; digest-drain limitation logged) | `f1b-checks.log` — prod log `[jobs] worker started (interval 15 s, kinds: REINDEX_FOLDER, SYNC_VAULT, COMPRESS_FOLDER)`; folder-digest drain via LLM not run (provider absent) |
 
 ### Contingency logs (fill ONLY if triggered; each needs owner ack in §9)
 - **C-V2 — FS picker blocked in sandboxed iframe:** add pane-header "Open in top tab"
@@ -288,8 +288,8 @@ V1–V10 mandatory. V11/V12 may be LOGGED-DEGRADED with owner ack (§9).
 | S4 | 2026-12-17 | C-V11 at suite scale: z-ai-web-dev-sdk unavailable (no `.z-ai-config`/CLI). Phase 2 checks 7/10a/14, phase 3 10/11 (502 named), phase 4 generator checks fail with the SDK config error; runnable subset green. Phase-3 "11/13" was a truncated run; full suite = 16 (14/16). G2 environment-conditional; 72/72 floor NOT lowered; re-required at F5. | §9.1 G2 | ✅ ACK 2026-12-17 huri70459-png | `f1-provider-attribution.log` + `f1a-gate-shell.log` |
 | S5 | 2026-12-17 | `verify-phase3.mjs`: 7 fake literals → runtime concatenations for push protection. Semantics preserved (check 2: 5/5/idempotent/keptBearer; check 5 green). History clean: `git log --all -- shell/.env shell/db` and `-G"sk-PROJabc123"` return nothing. | R5 | ✅ ACK 2026-12-17 huri70459-png | diff + post-edit tail (`f1a-gate-shell.log`) + history-clean log (`f1-history-clean.log`) |
 | D8 | 2026-12-17 | Staging remote = private Cortex-main-stag (head 27a0e58; commits 27a0e58/89a276c/826033f). Provenance confirmed: `git cat-file -t f7d98e9` and `65d95b4` both fail → Omni-Signal-Desk is the archival remote for pre-fusion blob citations. Name retained (owner). | target-repo clause | ✅ ACK 2026-12-17 huri70459-png | `f1-provenance.log` |
-| S6 | 2026-12-17 | V9-R2 measurement method: fresh context per width, clock fixed 2026-12-07T12:00:00Z, 7 STORE keys cleared + reload, 31 seed notes verified, brain sha unchanged, 3x3 blurred diff pass; structural = blurred >0.5% or size mismatch. V9 stays open (no waiver). | §8 V9 | owner sign-off line supplied in attached notes, message "begin" 2026-12-17 | `f1b-r2-capture.log`, `f1b-r2-diff.log`, `f1b-r2-review.log`, `f1b-r2-verdict.log` |
-| D9 | 2026-12-17 | Target commit for R2: `bdb0cd7` on `main` = `origin/main` = `origin/feat/fusion-f1-shell` (ls-remote `bdb0cd7b968272f5f085f80cb463caeeb1ac2ffa`); `npm run gate` exit 0 on bdb0cd7 clean tree. Remote reconciled; 75 prior diff images recorded as not file-level reviewed, all 27 R2 pairs reviewed by file. | §8 / D8 | owner sign-off line supplied in attached notes, message "begin" 2026-12-17 | `f1b-status.log`, `f1b-r2-review.log` |
+| S6 | 2026-12-17 | V9-R2 measurement method: fresh context per width, clock fixed 2026-12-07T12:00:00Z, 7 STORE keys cleared + reload, 31 seed notes verified, brain sha unchanged, 3x3 blurred diff pass; structural = blurred >0.5% or size mismatch. V9 stays open (no waiver). R3 ack: :3100 stand-in accepted, D1 unchanged (V9-R3 blueprint §2). | §8 V9 | ✅ ACKED 2026-12-17 (V9-R3 blueprint §2) | `f1b-r2-capture.log`, `f1b-r2-diff.log`, `f1b-r2-review.log`, `f1b-r2-verdict.log` |
+| D9 | 2026-12-17 | Target commit for R2: `bdb0cd7` on `main` = `origin/main` = `origin/feat/fusion-f1-shell` (ls-remote `bdb0cd7b968272f5f085f80cb463caeeb1ac2ffa`); `npm run gate` exit 0 on bdb0cd7 clean tree. Remote reconciled; 75 prior diff images recorded as not file-level reviewed, all 27 R2 pairs reviewed by file. R3 ack: V9 classified-diff method + additive baseline-pw re-baseline approved; F0 baseline untouched; raw-pixel threshold retired as heuristic (V9-R3 blueprint §2). | §8 / D8 | ✅ ACKED 2026-12-17 (V9-R3 blueprint §2) | `f1b-status.log`, `f1b-r2-review.log` |
 
 ### Owner decision (verbatim)
 
@@ -300,6 +300,10 @@ Recorded 2026-12-17 by agent from the owner's message; Path B applies (no `.z-ai
 > OWNER SIGN-OFF (2026-12-17, huri70459-png): S6 ack. D9 ack. V9-R2 ack. Proceed V9-R2. V9 stays open; no waiver; no re-baseline.
 
 (Supplied in the owner's attached notes with message "begin", 2026-12-17.)
+
+> OWNER DECISION (2026-12-17, huri70459-png): S6 ack — :3100 stand-in accepted, D1 unchanged. D9 ack — V9 classified-diff method + additive baseline-pw re-baseline approved; F0 baseline untouched; raw-pixel threshold retired as heuristic. V9 remains OPEN until per-drift dispositions pass; no waiver.
+
+(Supplied in the owner's attached V9-R3 blueprint §2; owner selected Path C, 2026-12-17.)
 
 **Floor assertion for F1:** no gate floor changes in this phase. Floors rise only at
 F4 (adapter tests) via a logged plan-change commit. Verified: ⬜ PENDING.
@@ -345,7 +349,7 @@ F4 (adapter tests) via a logged plan-change commit. Verified: ⬜ PENDING.
 |---|---|---|---|---|---|
 | F1-0 | §5 receipts | ⬜ PENDING | ⬜ | ⬜ | ⬜ |
 | F1a | G1–G5 receipts | ⬜ PENDING | ⬜ | ⬜ | ⬜ |
-| F1b | V1–V12 + contingency acks | ⬜ PENDING | ⬜ | ⬜ | ⬜ |
+| F1b | V1–V12 + contingency acks | ✅ PASS (V9 closed by R3; V11 degraded-acked S4; S6/D9 acked) | 2026-12-17 | `a57b70489eed7cacff0a3a1416b13d5e262cb730` (code gated; docs-only closure commit follows) | owner acks S4/S6/D9 (2026-12-17) |
 
 ## Appendix A — receipt index (`docs/fusion/receipts/`)
 `f1-0-env.log` · `f1-0-desk-gate.log` · `f1-0-shell-72.log` ·

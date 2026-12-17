@@ -1,0 +1,44 @@
+f1b-r3-diff.log — 2026-12-17 — R3 raw and structural diff for 27 pairs
+=====================================================================
+[VERIFIED] Command: node /tmp/pw/r3-diff.mjs.
+[VERIFIED] Inputs: docs/fusion/baseline/<pair>.png vs docs/fusion/receipts/f1b/r3/<pair>.png.
+[VERIFIED] Method (r3-diff.mjs:10,20-30):
+  - raw %: pixelmatch(base, current, threshold 0.1), output diff-<pair>.png;
+  - structural %: sharp blur(2) on both images, max RGB channel delta > 32 counts as structural pixel, output structdiff-<pair>.png;
+  - integrity: dimension equality, non-blank (maxL > 20 and maxL-minL > 50), tonal minL..maxL.
+[VERIFIED] All 27 pairs: dimsMatch=true; nonBlank=true; no blank or all-black/all-white capture.
+
+Table
+-----
+| surface | width | raw % | structural % | structural px / total | nonBlank | L range |
+|---|---|---|---|---|---|---|
+| deck | 390 | 49.82 | 58.217 | 215694/370500 | true | 10..255 |
+| deck | 768 | 47.378 | 49.86 | 432703/867840 | true | 10..255 |
+| deck | 1440 | 2.974 | 3.517 | 50952/1448640 | true | 11..255 |
+| desk | 390 | 3.077 | 0.397 | 3929/990210 | true | 7..237 |
+| desk | 768 | 1.793 | 0.178 | 3424/1920000 | true | 7..237 |
+| desk | 1440 | 1.939 | 0.33 | 5860/1774080 | true | 7..237 |
+| graph | 390 | 0.295 | 0 | 0/329160 | true | 3..208 |
+| graph | 768 | 0.741 | 0.018 | 139/786432 | true | 3..208 |
+| graph | 1440 | 1.103 | 0.1 | 1297/1296000 | true | 3..237 |
+| inbox | 390 | 3.078 | 0.397 | 3929/990210 | true | 7..237 |
+| inbox | 768 | 1.794 | 0.178 | 3424/1920000 | true | 7..237 |
+| inbox | 1440 | 1.941 | 0.33 | 5860/1774080 | true | 7..237 |
+| librarian | 390 | 4.868 | 0.364 | 8067/2217150 | true | 18..237 |
+| librarian | 768 | 3.441 | 0.349 | 11598/3320832 | true | 18..237 |
+| librarian | 1440 | 2.334 | 0.267 | 13210/4955040 | true | 15..237 |
+| library | 390 | 3.031 | 0.167 | 1255/749580 | true | 18..237 |
+| library | 768 | 3.611 | 0.115 | 2135/1848576 | true | 18..237 |
+| library | 1440 | 2.293 | 0.172 | 5836/3392640 | true | 15..237 |
+| memory | 390 | 6.482 | 13.475 | 44353/329160 | true | 13..237 |
+| memory | 768 | 4.923 | 6.341 | 49871/786432 | true | 13..237 |
+| memory | 1440 | 3.067 | 0.512 | 6633/1296000 | true | 15..237 |
+| recall | 390 | 4.996 | 0.392 | 1328/338520 | true | 18..237 |
+| recall | 768 | 2.433 | 0.553 | 4349/786432 | true | 18..237 |
+| recall | 1440 | 1.77 | 0.464 | 6119/1317600 | true | 15..237 |
+| wiki | 390 | 11.328 | 13.98 | 180736/1292850 | true | 19..237 |
+| wiki | 768 | 8.153 | 6.472 | 108215/1671936 | true | 19..237 |
+| wiki | 1440 | 6.624 | 3.973 | 73682/1854720 | true | 15..237 |
+
+[VERIFIED] Raw % is inflated by antialiasing/font rendering (e.g. desk raw 1.793–3.077% vs structural 0.178–0.397%); structural % is the classification input, with per-drift dispositions in f1b-r3-dispositions.log and f1b-r3-table.log.
+[VERIFIED] Structural > 0.5% rows: deck-390/768/1440 (context/data), memory-390/768/1440 (context/renderer; memory-1440 0.512), recall-768 (renderer glyph-only 0.553), wiki-390/768/1440 (data). All are evidenced non-regression under D9; none is an unexplained structural row.

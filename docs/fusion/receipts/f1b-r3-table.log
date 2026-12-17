@@ -1,0 +1,49 @@
+f1b-r3-table.log — 2026-12-17 — R3 disposition table and R2 reconciliation
+=====================================================================
+[VERIFIED] Columns: surface | width | R2 status | raw % | structural % | classification | disposition + receipt.
+[VERIFIED] R2 status source: docs/fusion/receipts/f1b-r2-review.log (cleared = glyph/jitter row; flagged = REAL row; mismatch = SIZE row). R3 metrics source: /tmp/pw/r3-diff.json (f1b-r3-diff.log).
+
+Table (27 rows)
+---------------
+| surface | width | R2 status | raw % | structural % | classification | disposition + receipt |
+|---|---|---|---|---|---|---|
+| deck | 390 | flagged | 49.82 | 58.217 | context/data | baseline Projects tab (persisted) vs fresh Dashboard; default Dashboard at public/CORTEX-ULTRON.html:596; deck-390 KPI clipping is carry-list. f1b-r3-dispositions.log §1 |
+| deck | 768 | flagged | 47.378 | 49.86 | context/data | baseline Projects tab vs fresh Dashboard; same disposition as deck-390. f1b-r3-dispositions.log §1 |
+| deck | 1440 | flagged | 2.974 | 3.517 | context/data | both Dashboard; live-feed values differ (Visitors 84,997 vs 84,965; Revenue $845,239 vs $845,125) due to live timer/Date.now() and wall-clock capture time. f1b-r3-dispositions.log §1 |
+| desk | 390 | cleared | 3.077 | 0.397 | renderer | glyph-edge antialias/font metric only; no block moves. f1b-r3-dispositions.log §5 |
+| desk | 768 | cleared | 1.793 | 0.178 | renderer | glyph-edge only. f1b-r3-dispositions.log §5 |
+| desk | 1440 | cleared | 1.939 | 0.33 | renderer | glyph-edge only. f1b-r3-dispositions.log §5 |
+| graph | 390 | cleared | 0.295 | 0 | jitter | isolated force-sim subpixel jitter dots. f1b-r3-dispositions.log §5 |
+| graph | 768 | cleared | 0.741 | 0.018 | jitter | isolated force-sim subpixel jitter dots. f1b-r3-dispositions.log §5 |
+| graph | 1440 | cleared | 1.103 | 0.1 | jitter | isolated force-sim subpixel jitter dots. f1b-r3-dispositions.log §5 |
+| inbox | 390 | cleared | 3.078 | 0.397 | renderer | glyph-edge only. f1b-r3-dispositions.log §5 |
+| inbox | 768 | cleared | 1.794 | 0.178 | renderer | glyph-edge only. f1b-r3-dispositions.log §5 |
+| inbox | 1440 | cleared | 1.941 | 0.33 | renderer | glyph-edge only. f1b-r3-dispositions.log §5 |
+| librarian | 390 | cleared | 4.868 | 0.364 | renderer | glyph-edge only. f1b-r3-dispositions.log §5 |
+| librarian | 768 | cleared | 3.441 | 0.349 | renderer | glyph-edge only. f1b-r3-dispositions.log §5 |
+| librarian | 1440 | cleared | 2.334 | 0.267 | renderer | glyph-edge only. f1b-r3-dispositions.log §5 |
+| library | 390 | cleared | 3.031 | 0.167 | renderer | glyph-edge only. f1b-r3-dispositions.log §5 |
+| library | 768 | cleared | 3.611 | 0.115 | renderer | glyph-edge only. f1b-r3-dispositions.log §5 |
+| library | 1440 | cleared | 2.293 | 0.172 | renderer | glyph-edge only. f1b-r3-dispositions.log §5 |
+| memory | 390 | flagged | 6.482 | 13.475 | context/renderer | baseline list scrolled: visible rows = fresh DOM positions 21–27 in exact order; fresh top-10 differs only by scroll; DOM reload-stable. f1b-r3-dispositions.log §2 |
+| memory | 768 | flagged | 4.923 | 6.341 | context/renderer | baseline list scrolled: visible rows = fresh DOM positions 16–24 in exact order; DOM reload-stable. f1b-r3-dispositions.log §2 |
+| memory | 1440 | cleared | 3.067 | 0.512 | context/renderer | same top list and CLAUDE.md detail; glyph shifts + pinned-clock updated timestamp (baseline 07:36:54.542Z vs R3 08:00:00Z); 0.512 marginal. f1b-r3-dispositions.log §2 |
+| recall | 390 | cleared | 4.996 | 0.392 | renderer | glyph-edge only. f1b-r3-dispositions.log §4 |
+| recall | 768 | cleared | 2.433 | 0.553 | renderer | glyph-edge only, no block moves; 0.553 marginally above 0.5% structural guide (R2 3x3 method 0.500). f1b-r3-dispositions.log §4 |
+| recall | 1440 | mismatch (REAL) | 1.77 | 0.464 | renderer | sidebar hub label wraps 2 lines: 187px natural vs 185px available at 12px Inter Variable/18px; divider x=251 and sidebar 252 identical; 1440x915 matches baseline now. f1b-r3-dispositions.log §4 |
+| wiki | 390 | mismatch (REAL) | 11.328 | 13.98 | data | 19 pages/19 compiled vs baseline 16/16; extra goals-derived pages Signal-Desk/Clients/Content project; 28 vs 23 notes touched (pinned 7-day boundary); 12:00 PM vs 01:37 PM. f1b-r3-dispositions.log §3 |
+| wiki | 768 | mismatch (REAL) | 8.153 | 6.472 | data | same wiki data delta as wiki-390. f1b-r3-dispositions.log §3 |
+| wiki | 1440 | mismatch (REAL) | 6.624 | 3.973 | data | same wiki data delta as wiki-390. f1b-r3-dispositions.log §3 |
+
+R2 arithmetic reconciliation (blueprint §1/§8)
+-----------------------------------------------
+[VERIFIED] R2 review log has 27 rows: 18 cleared, 5 comparable flagged REAL, 4 size-mismatch REAL.
+  - comparable flagged REAL: deck-390 (line 9), deck-768 (line 10), deck-1440 (line 11), memory-390 (line 27), memory-768 (line 28);
+  - size-mismatch REAL: recall-1440 (line 32), wiki-390 (line 33), wiki-768 (line 34), wiki-1440 (line 35);
+  - total flagged = 9; cleared = 18; 18+5+4 = 27.
+[VERIFIED] Blueprint asks which 3 of {deck-390, deck-768, memory-390, memory-768} R2 flagged and to account for the fourth. There is no subset of 3: R2's own review log flags ALL FOUR as REAL (lines 9,10,27,28), and also flags deck-1440 (line 11). The "fourth" was not cleared; it was flagged too. R2's verdict text ("20/27 raw-only; 7/27 real drift; 23 comparable = 20 cleared + 3 flagged; 4 mismatches -> 3+4=7") does not match its own 27-row table (23 comparable = 18 cleared + 5 flagged; + 4 mismatches = 27 rows, 9 flagged). The corrected R2 arithmetic is 18 cleared / 5 flagged / 4 mismatch.
+[VERIFIED] R3 resolves all 9 R2-flagged rows with measured dispositions: deck 3 context/data, memory 2 context, recall-1440 renderer, wiki 3 data; the other 18 cleared rows are confirmed renderer/jitter. No row is classified REGRESSION.
+
+Structural guide note
+---------------------
+[VERIFIED] Structural > 0.5% rows: deck-390/768/1440, memory-390/768/1440, recall-768, wiki-390/768/1440. All are evidenced context/data/renderer non-regression per D9 (classified-diff method; raw-pixel threshold retired as heuristic); recall-768 (0.553%) and memory-1440 (0.512%) are marginally above 0.5% and are glyph-only/renderer or clock-timestamp deltas, not block changes. Every row has a disposition; zero unexplained structural rows.

@@ -1,0 +1,35 @@
+f1b-r3-env.log — 2026-12-17 — V9-R3 environment (Path C)
+=====================================================================
+[VERIFIED] Path selected: C (remote container). Base: http://127.0.0.1:3100.
+[VERIFIED] Repo: /vercel/sandbox/repo, branch feat/fusion-f1-shell, HEAD a57b70489eed7cacff0a3a1416b13d5e262cb730.
+[VERIFIED] Host: Linux container, cwd /vercel/sandbox/repo.
+
+Toolchain
+---------
+[VERIFIED] node v24.23.0
+[VERIFIED] npm 11.21.3
+[VERIFIED] bun 1.4.5
+[VERIFIED] Playwright core 1.66.0 (/tmp/pw/node_modules/playwright-core/package.json)
+[VERIFIED] Browser: /opt/pw-browsers/chromium-1248/chrome-linux64/chrome -> Google Chrome for Testing 156.0.8078.4
+[VERIFIED] Image/diff libraries in /tmp/pw: sharp 0.35.6, pngjs 7.0.0, pixelmatch 8.0.0
+
+Services (started for R3; Path C)
+---------------------------------
+[VERIFIED] Gateway: node server/librarian.mjs, listening 127.0.0.1:4319 (pid 41456 at check time).
+[VERIFIED] Fused shell: node scripts/start-fused.mjs (Next standalone), listening 127.0.0.1:3100 (next-server pid 41474 at check time).
+[VERIFIED] Desk built and synced; desk app registered in shell /api/apps as {"name":"Signal Desk","url":"/desk/","id":"cmxr2wbe60000q8sgp47jkb5p"}.
+[VERIFIED] Port 3000 is the harness-managed Vite preview (pid 40139); it was not used for R3 and left running.
+[VERIFIED] No source-code edits in R3; all R3 changes are under docs/fusion/ and docs/fusion/baseline-pw/.
+
+Smoke at 2026-12-17T18:15Z
+--------------------------
+[VERIFIED] GET http://127.0.0.1:3100/api/apps          -> 200, 12699 bytes, 28 apps, Signal Desk present
+[VERIFIED] GET http://127.0.0.1:3100/desk/             -> 200, 599 bytes
+[VERIFIED] GET http://127.0.0.1:4319/health            -> 200, 221 bytes
+[VERIFIED] GET http://127.0.0.1:3100/desk/brain.json   -> 200, 22174 bytes
+[VERIFIED] brain.json sha256 = 6bb9c5f9cf0c744890a06a09eb1871dd9f41524c4a2bf2134d1d5397f9c30318 (matches R2 BRAIN_SHA and preflight seed)
+
+Capture/diff scripts
+--------------------
+[VERIFIED] /tmp/pw/lib.mjs (shared launcher + log capture), /tmp/pw/r3-capture.mjs, /tmp/pw/r3-diff.mjs, /tmp/pw/r3-dom.mjs, /tmp/pw/r3-recall.mjs, /tmp/pw/r3-textw.mjs, /tmp/pw/r3-memall.mjs.
+[VERIFIED] R3 outputs: docs/fusion/receipts/f1b/r3/ (27 captures + 27 diff images + 27 structdiff images), /tmp/pw/r3-diff.json, /tmp/pw/r3-dom.json, /tmp/pw/r3-meta.json.
