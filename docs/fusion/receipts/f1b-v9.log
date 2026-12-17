@@ -1,0 +1,30 @@
+f1b-v9.log — 2026-12-17T15:05Z — V9 visual diff vs docs/fusion/baseline
+========================================================================
+Runner: as f1b-v1raw.log. Base: 127.0.0.1:3100.
+Method: fresh navigation to /desk/<route> per surface (scroll reset), fullPage
+screenshot at 390x844, 768x1024, 1440x900 (DPR 1). deck captured standalone at
+/desk/CORTEX-ULTRON.html (its baseline dimensions 390x950 / 768x1130 / 1440x1006
+match only that form). 30 captures: 9 baseline surfaces x3 widths + #/recall/threads
+x3 (no baseline exists for recall-threads). pixelmatch threshold 0.1 raw, plus a
+1px box-blur comparison to separate glyph antialiasing from content changes.
+
+RESULT: FAIL under the stated rule (fail if >0.5% differing pixels).
+Raw diff >0.5% on 25/27 baseline comparisons. Cause split:
+  PASS (blurred <0.5%, differences are glyph rasterisation only):
+    desk 0.37/0.14/0.20% · graph 0.00/0.04/0.08% · inbox 0.37/0.14/0.20%
+    librarian 0.38/0.37/0.26% · library 0.28/0.20/0.17% · memory-1440 0.30%
+    recall-390 0.47% · recall-768 0.50% (borderline)
+  FAIL — real content/state difference:
+    deck-390 42.1% / deck-768 36.9%: baseline shows the Projects tab; a fresh deck
+      opens on Dashboard. deck-1440 0.68%: same layout, only live numbers/date differ.
+    memory-390 5.9% / memory-768 2.7%: list order differs; memory strength is
+      time-decayed and the baseline is 10 days older.
+    wiki-390/768/1440: size mismatch (+212/+212/+116 px): 19 compiled pages vs 16
+      and a newer "compiled" timestamp (live data).
+    recall-1440: size mismatch 915 vs 933 px: sidebar line "Hub: Inbox triage routine
+      · 8 links" wraps to two lines under this browser's font metrics.
+Captures: docs/fusion/f1b/<surface>-<width>.png
+Diffs:    docs/fusion/f1b/diff-<surface>-<width>.png
+No source change in F1 touched Desk; these are live-state/baseline-environment
+differences, not a visual regression. Gate not claimed — owner to decide waive /
+re-baseline / treat as regression.

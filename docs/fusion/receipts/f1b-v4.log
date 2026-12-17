@@ -1,0 +1,33 @@
+f1b-v4.log — 2026-12-17T15:01:00Z — V4 foreign postMessage rejection (fromParent)
+================================================================================
+Runner: as f1b-v1raw.log. Base: 127.0.0.1:3100.
+Contract under test: public/CORTEX-ULTRON.html:2406
+  function fromParent(event){ return event.origin===location.origin &&
+    (window.parent===window||event.source===window.parent); }
+
+Method: injected a sandboxed iframe (sandbox="allow-scripts" -> opaque origin "null")
+inside the deck page posting CONNECTED, SYSTEM_PERFORMANCE {cpuUsage:99}, and
+SANDBOX_START {template:"evil-*"} to parent and to every sibling frame.
+Positive control: same-origin message from the deck's legit parent.
+
+Part A — standalone deck /desk/CORTEX-ULTRON.html (top-level):
+  before attack: toasts=[] ; after cross-origin CONNECTED: toasts=[] (rejected)
+  after same-origin self post CONNECTED: toast "Telemetry linked to Signal Desk"
+  after cross-origin attack once bridged: activity feed has no "evil-A2" ("hasEvil": false)
+  positive control same-origin SANDBOX_START legit-control-A: feed row appeared
+    "SandboxStarted legit-control-A sandbox cafe01"
+
+Part B — deck opened in Desk pane via [data-deck-trigger] iframe /CORTEX-ULTRON.html:
+  bridged by legit handshake (toast "Telemetry linked to Signal Desk")
+  after cross-origin sandboxed iframe attack: feed has no "evil-in-desk"
+  positive control from Desk parent (same-origin) SANDBOX_START legit-control-B:
+    feed row appeared "SandboxStarted legit-control-B sandbox cafe02"
+
+RESULT: PASS — foreign-origin messages ignored with zero state mutation in both
+contexts; same-origin parent messages accepted.
+Caveat: rejection is silent; the guard logs NO console warning (the check wording
+"console warning logged" is not met by the implementation — by design it just
+returns false).
+Screenshots: docs/fusion/f1b/v4-standalone.png, docs/fusion/f1b/v4-in-desk.png
+Deck file sha256 unchanged vs earlier record: 7e0c25ea75728b806c0b3dbbc65e96f3cd2f007e4e8102252c3d8e25be1d7985
+(public/CORTEX-ULTRON.html == shell/public/desk copy; re-checked by v1b-checks record).

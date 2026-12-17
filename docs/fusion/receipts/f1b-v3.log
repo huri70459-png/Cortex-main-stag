@@ -1,0 +1,14 @@
+f1b-v3.log — 2026-12-17T14:58:59Z — V3 download action
+========================================================
+Runner/Base: as f1b-v1raw.log (127.0.0.1:3100, fresh profile).
+
+Method: /desk/ -> "Indexed locally" -> "Download backup"; Playwright download event
+listener captured the file and saved it.
+
+RESULT: PASS
+  suggestedFilename: signal-desk-backup-2026-12-17.json   (matches
+    /^signal-desk-backup-\d{4}-\d{2}-\d{2}\.json$/ and matches UTC today)
+  saved bytes: 857, JSON parses
+  format: "signal-desk.export", version: 1, exportedAt present
+  data keys present: signal-desk.threads.v1, signal-desk.review.v1
+Allow-downloads path proven end to end.

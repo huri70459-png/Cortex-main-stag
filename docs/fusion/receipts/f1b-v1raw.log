@@ -1,0 +1,29 @@
+f1b-v1raw.log — 2026-12-17T14:58:14Z — V1 raw localStorage key inspection
+==========================================================================
+Runner: playwright-core 1.66.0 driving /opt/pw-browsers/chromium-1248 (same-container
+Chromium; script /tmp/pw/v1raw.mjs, outside the repo). Base: http://127.0.0.1:3100
+(healthy `node scripts/start-fused.mjs` instance of the same build; the harness-owned
+:3000 instance returned 500 on /api/apps because its DATABASE_URL was empty).
+Gateway `node server/librarian.mjs` running on 127.0.0.1:4319.
+
+Method: fresh browser profile, opened /desk/, real UI actions to write every key:
+  1. "New capture" -> title "F1b V1-raw probe note" -> "Add to inbox"   (signal-desk.v1)
+  2. "Indexed locally" -> "Import files" with f1b-fixture.md             (signal-desk.vault.v1)
+  3. #/librarian visited, vault search "apex"                            (ledger, search.log)
+  4. #/memory -> Pin the first memory                                    (signal-desk.memory.v1)
+  5. threads/review written by the app on load
+
+RESULT: PASS — all 7 required signal-desk.* keys present, non-empty, valid JSON,
+no "undefined" literal in any value:
+  signal-desk.v1             object  20091 bytes  undefined-literal: no
+  signal-desk.vault.v1       object    682 bytes  undefined-literal: no
+  signal-desk.threads.v1     array       2 bytes  undefined-literal: no
+  signal-desk.review.v1      object    712 bytes  undefined-literal: no
+  signal-desk.memory.v1      object     31 bytes  undefined-literal: no
+  signal-desk.ledger.v1      array     509 bytes  undefined-literal: no
+  signal-desk.search.log.v1  array      46 bytes  undefined-literal: no
+  (plus signal-desk.memory.ui.v1 object 99 bytes, created by the app)
+Same-origin check: keys were written and read on http://127.0.0.1:3100 only.
+
+Notes: console showed 404 /desk/favicon (?) and 500s on the gateway-backed event
+stream before the gateway was started; V8 re-run after the gateway was up was clean.

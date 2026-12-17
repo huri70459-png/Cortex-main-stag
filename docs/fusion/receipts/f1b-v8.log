@@ -1,0 +1,20 @@
+f1b-v8.log — 2026-12-17T15:03Z — V8 console cleanliness matrix (in-pane)
+=========================================================================
+Runner: as f1b-v1raw.log. Base: 127.0.0.1:3100, gateway on 127.0.0.1:4319.
+Method: shell opened at /?app=Signal%20Desk (Desk runs in the AppPane iframe /desk/).
+At 390x844, 768x1024, 1440x900, navigated the Desk iframe to each of the 9 hash
+routes (#/desk, #/graph, #/memory, #/inbox, #/library, #/recall, #/recall/threads,
+#/librarian, #/wiki) and opened the deck overlay via [data-deck-trigger]. Console
+errors, page errors, failed requests and >=400 responses were recorded per surface.
+
+RESULT: PASS — 30 surface runs (9 routes + deck, x3 widths):
+  page errors: 0 on every run
+  Desk console errors: 0 on every run
+  failed requests / HTTP >=400 inside Desk: 0
+  shell-level only: 6 x ERR_TUNNEL_CONNECTION_FAILED on
+    https://z-cdn.chatglm.cn/z-ai/static/logo.svg (external provider logo blocked by
+    the workspace network allowlist; not an app error) and 3 Chrome warnings about
+    the AppPane iframe sandbox (pre-existing).
+  Baseline allowed goals.md StrictMode abort: not observed.
+Note: an earlier run before the gateway was started showed one 500 per /librarian
+run (gateway down); with server/librarian.mjs up the matrix is clean.

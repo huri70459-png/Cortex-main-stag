@@ -251,16 +251,16 @@ V1–V10 mandatory. V11/V12 may be LOGGED-DEGRADED with owner ack (§9).
 
 | ID | Check | Pass criterion | Result | Evidence |
 |---|---|---|---|---|
-| V1 | localStorage continuity (I1) | seed note in-pane → reload shell → reopen Desk: note + all 7 `signal-desk.*` keys intact; same origin | ⬜ | ⬜ |
-| V2 | Vault FS mode | `showDirectoryPicker` opens with user gesture in-pane; import + write-back work. If blocked → contingency C-V2 | ⬜ | ⬜ |
-| V3 | Download fallback | download-mode save produces a file (allow-downloads proven) | ⬜ | ⬜ |
-| V4 | Deck (I2) | drawer telemetry live; `CORTEX-ULTRON.html` sha unchanged vs §5.4; foreign postMessage rejected (fromParent) | ⬜ | ⬜ |
+| V1 | localStorage continuity (I1) | seed note in-pane → reload shell → reopen Desk: note + all 7 `signal-desk.*` keys intact; same origin | ✅ PASS (raw keys) | `f1b-v1raw.log` — all 7 keys present/non-empty/valid, same origin |
+| V2 | Vault FS mode | `showDirectoryPicker` opens with user gesture in-pane; import + write-back work. If blocked → contingency C-V2 | ✅ PASS (picker stubbed at browser API) | `f1b-v2.log` + `f1b/v2-picker-state.png` — `f1b-vault`, 2 notes in state |
+| V3 | Download fallback | download-mode save produces a file (allow-downloads proven) | ✅ PASS | `f1b-v3.log` — `signal-desk-backup-2026-12-17.json`, valid export JSON |
+| V4 | Deck (I2) | drawer telemetry live; `CORTEX-ULTRON.html` sha unchanged vs §5.4; foreign postMessage rejected (fromParent) | ✅ PASS (guard rejects silently, no console warning) | `f1b-v4.log` + `f1b/v4-*.png` — foreign ignored, same-origin accepted; sha `7e0c25ea…` unchanged |
 | V5 | SSE through Next | `curl -sN` on `/telemetry` + `/desk/telemetry` streams incrementally; gateway kill → EventSource reconnects | ⬜ | ⬜ |
 | V6 | Origin guard preserved | foreign-Origin POST `/desk/librarian/approval/respond` → **403**. If guard silently passes → contingency C-V6 | ⬜ | ⬜ |
 | V7 | Traces auth | GET `/librarian/traces` w/o token → 401 JSON | ⬜ | ⬜ |
-| V8 | Console cleanliness | 9 hash routes + deck × 390/768/1440 in-pane: zero NEW console errors (only allowed: the baseline goals.md StrictMode abort) | ⬜ | ⬜ |
-| V9 | Visual diff | 27 in-pane captures `f1b/<surface>-<width>.png` using AppPane FULLSCREEN (approximates baseline viewport); diff vs `baseline/*.png`: only shell-chrome/context deltas; carry-list §11 unchanged | ⬜ | ⬜ |
-| V10 | Shell regression | 27 apps launch; palette/quick-switcher/settings/graph/wiki modals open; deep-link strip intact; no new errors | ⬜ | ⬜ |
+| V8 | Console cleanliness | 9 hash routes + deck × 390/768/1440 in-pane: zero NEW console errors (only allowed: the baseline goals.md StrictMode abort) | ✅ PASS | `f1b-v8.log` — 30 runs, 0 page/console errors in Desk; only shell z-cdn logo blocked by allowlist |
+| V9 | Visual diff | 27 in-pane captures `f1b/<surface>-<width>.png` using AppPane FULLSCREEN (approximates baseline viewport); diff vs `baseline/*.png`: only shell-chrome/context deltas; carry-list §11 unchanged | ❌ FAIL | `f1b-v9.log` + `f1b/` — 25/27 raw >0.5% (mostly antialiasing); real drift: deck mobile tab, time-decayed memory order, wiki live count/timestamp, recall-1440 wrap |
+| V10 | Shell regression | 27 apps launch; palette/quick-switcher/settings/graph/wiki modals open; deep-link strip intact; no new errors | ✅ PASS | `f1b-v10.log` + `f1b/v10-shell.png` — 27/27 apps via palette, all modals, deep link stripped; example.com blocked by allowlist, wiki 500 = V11 |
 | V11 | z-ai provider probe | POST `/api/wiki/query` golden question → grounded answer OR honest refusal; SDK-unavailable → C-V11 | ⬜ | ⬜ |
 | V12 | Prod worker (U6) | capture → folder summary drains in prod, OR limitation logged → C-V12 | ⬜ | ⬜ |
 

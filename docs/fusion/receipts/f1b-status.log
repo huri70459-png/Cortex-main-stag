@@ -1,0 +1,24 @@
+f1b-status.log — 2026-12-17 — post-Playwright status (gate NOT claimed)
+========================================================================
+Environment: same-container Chromium (/opt/pw-browsers/chromium-1248) driven by
+playwright-core from /tmp/pw (no repo files changed). Checks ran against a clean
+`node scripts/start-fused.mjs` instance at 127.0.0.1:3100 plus gateway 127.0.0.1:4319,
+because the harness-owned :3000 instance had an empty DATABASE_URL (/api/apps 500).
+
+V1-raw  PASS   f1b-v1raw.log
+V2      PASS   f1b-v2.log        (showDirectoryPicker stubbed at browser API)
+V3      PASS   f1b-v3.log
+V4      PASS   f1b-v4.log        (silent reject — no console warning logged)
+V5      PASS   f1b-checks.log
+V6      PASS   f1b-checks.log
+V7      PASS   f1b-checks.log
+V8      PASS   f1b-v8.log        (30 in-pane runs, zero Desk errors)
+V9      FAIL   f1b-v9.log        (25/27 raw >0.5%; mostly antialiasing; real drift:
+                                  deck mobile tab state, time-decayed memory order,
+                                  wiki live compiled count/timestamp, recall-1440 wrap)
+V10     PASS   f1b-v10.log       (27/27 apps via palette, modals, deep link)
+V11     DEGRADED (owner-acked S4)  /api/wiki/query 500 without provider config
+V12     PASS   f1b-checks.log
+
+GATE F1b: UNCLAIMED — V9 fails as recorded. No f1b-gate.log filed.
+Decision needed from owner: waive/re-baseline V9, or investigate the listed surfaces.

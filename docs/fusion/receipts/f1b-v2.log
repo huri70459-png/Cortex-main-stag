@@ -1,0 +1,21 @@
+f1b-v2.log — 2026-12-17T14:58:46Z — V2 Vault FS picker flow
+================================================================
+Runner/Base: as f1b-v1raw.log (playwright-core + container Chromium, 127.0.0.1:3100).
+
+Method: fresh profile on /desk/. Because the native OS directory picker cannot be
+driven headless, the browser's showDirectoryPicker() was replaced (addInitScript)
+with an in-memory FileSystemDirectoryHandle-shaped object named "f1b-vault" holding
+2 markdown files (alpha.md, beta.md), recording every call. All Desk code
+(supportsFolderAccess -> connectFolder -> walk -> buildVault -> vault state) ran
+unmodified. Clicked "Indexed locally" -> "Connect folder".
+
+RESULT: PASS (picker stubbed at the browser API boundary)
+  button "Connect folder" enabled (canPick=true)
+  showDirectoryPicker called 1x with { mode: "readwrite" }
+  dialog header after import: "f1b-vault · 2 notes imported 12/17/2026"
+  IMPORT REPORT: Files read 2 · Notes 2 · Links resolved 1 · Unresolved 0
+  WRITE-BACK: "f1b-vault · 2 files"
+  localStorage signal-desk.vault.v1: { name: "f1b-vault", mode: "folder", notes: 2,
+    baselineFiles: ["alpha.md", "beta.md"] }
+Screenshot: docs/fusion/f1b/v2-picker-state.png
+Contingency C-V2 not triggered (the pane button path works and the state lands).

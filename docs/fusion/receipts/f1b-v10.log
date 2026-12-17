@@ -1,0 +1,19 @@
+f1b-v10.log — 2026-12-17T15:17Z — V10 shell regression
+=========================================================
+Runner: as f1b-v1raw.log. Base: 127.0.0.1:3100 (1440x900).
+/apps returns 28 apps (27 + Signal Desk, registered in F1).
+
+Method: opened palette (Control+P), typed app name, clicked "Open <name>" for each
+of the 27 non-Signal-Desk apps; verified the iframe src; closed the tab. Then opened
+quick switcher (Control+O), settings (Control+,), graph view and LLM Wiki modals.
+Deep link: /?app=Signal%20Desk -> tab + iframe /desk/, URL param stripped.
+
+RESULT: PASS
+  27/27 apps opened via palette with their expected iframe src (0 failures)
+  modals: quickSwitcher=true settings=true graph=true wiki=true
+  deep link: url http://127.0.0.1:3100/ (param stripped), iframe /desk/, 1 tab
+  errors: "Example External" (https://example.com) iframe failed with
+    net::ERR_TUNNEL_CONNECTION_FAILED (not in the network allowlist — environment);
+    "Daily Review" hit /api/wiki/query 500 (V11 provider-less degradation, acked S4).
+    No other console/page errors.
+Screenshot: docs/fusion/f1b/v10-shell.png
