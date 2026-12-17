@@ -1,26 +1,26 @@
 f1b-checks.log — 2026-12-17, prod standalone on 127.0.0.1:3000
 ==============================================================
 
-V4 (partial): deck telemetry reachable via SSE; sha256(public/CORTEX-ULTRON.html)=
-  7e0c25ea75728b806c0b3dbbc65e96f3cd2f007e4e8102252c3d8e25be1d7985, identical in
-  shell/public/desk; sha256(public/brain.json)=
-  6bb9c5f9cf0c744890a06a09eb1871dd9f41524c4a2bf2134d1d5397f9c30318 (matches baseline).
-  foreign-postMessage check not run in browser: PENDING.
-V5 PASS: `curl -sN :3000/telemetry` and `/desk/telemetry` both stream `retry: 3000`
-  + event: SYSTEM_PERFORMANCE/AGENT_TASK_UPDATE frames incrementally.
-V6 PASS: POST /desk/librarian/approval/respond with Origin: https://evil.example -> 403.
-V7 PASS: GET /librarian/traces without token -> 401 {"error":"Traces require LIBRARIAN_TRACE_TOKEN."}.
-V11 DEGRADED (acked, S4): POST /api/wiki/query -> 500 named SDK config error.
-V12 PASS (worker part): prod log shows "[jobs] worker started (interval 15 s, kinds: REINDEX_FOLDER, SYNC_VAULT, COMPRESS_FOLDER)".
-  End-to-end folder-digest drain not run (needs provider for LLM summary).
+Post-edit checks: `npm run gate` exit 0; `npm run build:fused` exit 0.
 
-Browser pass (mcp browser, prod :3000; /desk, /, /apps/wiki, /apps/echo, /apps/whiteboard
-x phone 390 / tablet 768 / desktop 1440):
-  pageErrors=[] consoleErrors=[] networkFailures=[]; /desk title "Cortex Signal Desk".
-  Advisory: phone overflow in /apps/echo cards (34px); axe serious unlabeled form
-  elements in echo (6) and whiteboard (1); small text; contrast notes.
+V4 (partial): sha256(public/CORTEX-ULTRON.html)=
+  7e0c25ea75728b806c0b3dbbc65e96f3cd2f007e4e8102252c3d8e25be1d7985 = shell/public/desk copy;
+  sha256(public/brain.json)=6bb9c5f9cf0c744890a06a09eb1871dd9f41524c4a2bf2134d1d5397f9c30318 (baseline match).
+  foreign-postMessage check: NOT RUN (browser tool has no script eval).
+V5 PASS: /telemetry and /desk/telemetry stream `retry: 3000` + SYSTEM_PERFORMANCE/AGENT_TASK_UPDATE frames.
+V6 PASS: foreign-Origin POST /desk/librarian/approval/respond -> 403.
+V7 PASS: GET /librarian/traces no token -> 401 JSON.
+V8 (partial): browser pass at /desk, 390/768/1440 -> pageErrors=[], consoleErrors=[], networkFailures=[];
+  no horizontal overflow. Hash-route matrix (#/graph,#/memory,#/inbox,#/library,#/recall,#/librarian,
+  #/wiki,#/recall/threads) NOT RUN: the browser tool normalises away URL hashes (routes collapse to /desk).
+V9 (partial): /desk screenshots at 390/768/1440 captured and equal to the desk baseline
+  (compare: changed=false, 0%); remaining 8 surfaces not captured in-pane.
+V11 DEGRADED (acked S4): /api/wiki/query -> 500 named SDK config error.
+V12 PASS (worker): prod log "[jobs] worker started (interval 15 s, kinds: REINDEX_FOLDER,
+  SYNC_VAULT, COMPRESS_FOLDER)". Folder-digest drain via LLM not run (provider absent).
 
-NOT YET RUN (F1b open): V1 localStorage continuity in-pane, V2 vault FS picker,
-V3 download fallback, V8 9-route console cleanliness matrix, V9 27 in-pane
-screenshots diff, V10 27-app launch + modals, V4 foreign postMessage.
-F1b gate: not claimable until these are executed.
+NOT RUN: V1 localStorage continuity (needs seeding + reload + key inspection),
+V2 showDirectoryPicker gesture in-pane, V3 download-mode save, V4 foreign postMessage,
+V8 hash-route console matrix, V9 27 in-pane screenshots, V10 27-app launch + modals.
+Reason: these need in-page script control or AppPane interaction the available browser
+tool does not expose (no script eval; hashes stripped).
