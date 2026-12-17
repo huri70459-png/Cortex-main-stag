@@ -144,6 +144,19 @@ export function Ribbon() {
 
       <div className="mt-auto flex flex-col items-center gap-1">
         <button
+          className="ribbon-btn"
+          title="Signal Desk"
+          onClick={() => {
+            const desk = ((apps.data ?? []) as any[]).find((a: any) => a.name === 'Signal Desk')
+            if (!desk) return
+            const tab = s.openTabs.find((t) => t.kind === 'app' && t.ref === desk.id)
+            if (tab) s.setActiveTab(tab.id)
+            else s.openApp({ id: desk.id, name: desk.name, url: desk.url, icon: desk.icon })
+          }}
+        >
+          <span className="text-[15px] leading-none">🧠</span>
+        </button>
+        <button
           className={`ribbon-btn ${s.modal === 'wiki' ? 'active' : ''}`}
           title="LLM Wiki"
           onClick={() => s.openModal('wiki')}

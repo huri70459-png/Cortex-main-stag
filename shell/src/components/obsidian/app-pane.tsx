@@ -289,10 +289,28 @@ export function AppPane({ tab }: Props) {
       if (d.type === 'event' && d.event === 'requestClose') {
         store.closeTab(tab.id)
       }
+      if (d.type === 'event' && d.event === 'desk:health') {
+        const h = d.data as { ok?: unknown; at?: unknown } | undefined
+        if (h && typeof h.ok === 'boolean' && typeof h.at === 'number') {
+          store.setDeskHealth({ ok: h.ok, at: h.at })
+        }
+      }
     }
     window.addEventListener('message', onMessage)
     return () => window.removeEventListener('message', onMessage)
   }, [tab.id, tab.ref, handleRpc, store])
+
+  // Fusion F4: forward a queued shell palette navigation command to the Desk
+  useEffect(() => {
+    if (!appReady || !tab.url?.startsWith('/desk') || !store.deskNavRequest) return
+    const win = iframeRef.current?.contentWindow
+    if (!win) return
+    win.postMessage(
+      { source: 'obsidian-shell', type: 'event', event: 'shell:navigate', data: { route: store.deskNavRequest } },
+      window.location.origin
+    )
+    store.consumeDeskNav()
+  }, [appReady, tab.url, store])
 
   // Bus cleanup: remove this pane from the app-to-app bus when it unmounts.
   // Kept in its own effect (stable deps) so it does NOT run on every store update.

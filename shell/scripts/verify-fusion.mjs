@@ -198,12 +198,21 @@ let indexHtml = "";
   check("11. traces auth", r.status === 401 && typeof j.error === "string", `status=${r.status} error=${JSON.stringify(j.error)}`);
 }
 
-// 12. protocol parity (shell app-pane strings only in F1a; Desk adapter lands F4)
+// 12. protocol parity (F4: shell app-pane + Desk bridge adapter)
 {
   const pane = readFileSync(join(SHELL, "src", "components", "obsidian", "app-pane.tsx"), "utf8");
-  const required = ["obsidian-shell", "rpc-request", "rpc-response", "'app'", "'ready'", "'hello'"];
-  const missing = required.filter((s) => !pane.includes(s));
-  check("12. protocol parity", missing.length === 0, missing.length ? `missing: ${missing.join(", ")}` : required.join(", "));
+  const desk = readFileSync(join(ROOT, "src", "lib", "shellBridge.ts"), "utf8");
+  const shared = ["obsidian-shell", "shell:navigate", "desk:health"];
+  const paneReq = [...shared, "rpc-request", "rpc-response", "'app'", "'ready'", "'hello'"];
+  const deskReq = [...shared, '"app"', '"ready"', '"hello"'];
+  const missing = [
+    ...paneReq.filter((s) => !pane.includes(s)).map((s) => `pane:${s}`),
+    ...deskReq.filter((s) => !desk.includes(s)).map((s) => `desk:${s}`),
+  ];
+  const sourceRe = /source:\s*['"]app['"]/;
+  if (!sourceRe.test(pane)) missing.push("pane:source-app");
+  if (!sourceRe.test(desk)) missing.push("desk:source-app");
+  check("12. protocol parity", missing.length === 0, missing.length ? `missing: ${missing.join(", ")}` : `pane+desk: ${shared.join(", ")}`);
 }
 
 console.log(`verify-fusion: ${pass} passed, ${fail} failed (of ${pass + fail})`);

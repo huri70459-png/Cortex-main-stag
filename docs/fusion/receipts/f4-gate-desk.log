@@ -1,0 +1,199 @@
+
+> cortex-signal-desk@0.1.0 gate
+> tsc -b --pretty false && vitest run --reporter=dot && node --test server/__tests__/*.test.mjs && vite build && npm run eval
+
+
+ RUN  v3.2.7 /vercel/sandbox/repo
+
+·····························································································································································································································································stdout | src/lib/__tests__/eval.test.ts > relevance eval gate > prints the three metrics
+
+judged queries: 60
+nDCG@5     0.9558  (gate 0.90)
+recall@5   0.9333  (gate 0.78)
+recall@10  0.9444  (gate 0.90)
+
+·········
+
+ Test Files  27 passed (27)
+      Tests  262 passed (262)
+   Start at  18:50:49
+   Duration  17.14s (transform 687ms, setup 0ms, collect 1.85s, tests 6.26s, environment 5ms, prepare 2.70s)
+
+✔ a real plan with no E2B key lands Blocked, not Deployed (1.357236ms)
+✔ a model failure marks the task Failed with the reason (0.201723ms)
+✔ an empty plan is a failure, never a deploy (0.139479ms)
+✔ with a key and a sandbox, the run reaches Deployed (0.68697ms)
+✔ a sandbox that refuses leaves the task Blocked (0.226649ms)
+✔ finished tasks drop out after the TTL, running ones do not (0.229474ms)
+✔ recalled memory reaches the plan prompt and a finished run is written back (0.31368ms)
+✔ a graph recall failure does not fail the run (0.203625ms)
+✔ the plan's code runs in the sandbox and the task says what came back (0.323916ms)
+✔ a sandbox command that exits non-zero marks the task Failed with its output (3.65314ms)
+✔ a plan with no runnable code is Deployed but says it was not executed (0.204406ms)
+✔ entity resolution runs after deploy and reports the merge count (0.209785ms)
+✔ an entity resolution failure leaves the deploy in place (0.189875ms)
+✔ requestApproval resolves true through the respond path and emits both events (1.079459ms)
+✔ a rejection resolves false and an unknown id is a no-op (0.144667ms)
+✔ an unanswered approval auto-rejects after the timeout (fail closed) (0.135403ms)
+✔ pending is capped: the overflowing request fails closed immediately (0.174662ms)
+✔ closeAll rejects everything still open (0.155824ms)
+✔ classifyCommandRisk flags destructive commands and ignores look-alikes (0.73333ms)
+✔ runCommand holds a dangerous command until the operator approves (0.694952ms)
+✔ runCommand throws instead of running when the operator rejects (0.42641ms)
+✔ the judge only merges on an explicit YES (1.08065ms)
+✔ the judge prompt carries both nodes, clipped (0.265608ms)
+✔ candidates are bounded by the distance threshold and the pair limit (0.721783ms)
+✔ a YES merge moves both edge directions onto the kept node, then deletes the duplicate (0.490866ms)
+✔ a merge runs as one transaction, and a failed one merges nothing (0.577887ms)
+✔ a NO leaves both nodes and both edge sets alone (0.233921ms)
+✔ a judge or merge failure is skipped, never fatal (0.383355ms)
+✔ no database or no judge is reported, not crashed on (0.191107ms)
+✔ stale drop in-run: no phantom merge, one skip, one event (0.505819ms)
+✔ stale keep in-run with isolated drop: node c survives (data-loss pin) (0.305658ms)
+✔ cross-run drop gone: affected-rows guard records a skip, emits nothing (0.248873ms)
+✔ cross-run keep gone with isolated drop: pre-check saves the drop node (0.158758ms)
+✔ regression: a live pair still merges, re-routes edges, emits once (0.226349ms)
+▶ P1-02 gateway hardening
+  ✔ rejects a POST from a foreign origin (6.05952ms)
+  ✔ rejects a non-JSON content type (2.795113ms)
+  ✔ returns 401 for an unauthenticated /traces (1.78658ms)
+  ✔ traces counters only, never note text (15.408944ms)
+✔ P1-02 gateway hardening (186.170916ms)
+▶ P1-03 typed proposals with verified citations
+  ✔ returns a typed proposal whose citations are verbatim (11.527481ms)
+  ✔ gives the same id to the same proposal, so a model refresh cannot duplicate it (18.459891ms)
+  ✔ rejects a fabricated quote with 422 instead of passing it on (7.778167ms)
+  ✔ rejects a quote attributed to the wrong note (4.69304ms)
+  ✔ rejects an untyped legacy proposal (5.055864ms)
+  ✔ rejects an unknown note id (5.922914ms)
+  ✔ accepts rename and retag only with a valid value (5.987822ms)
+✔ P1-03 typed proposals with verified citations (60.243038ms)
+▶ P2-06 embedding proxy
+  ✔ applies the same origin and content-type gates as /propose (3.230245ms)
+  ✔ rejects empty and oversized text without calling the model (5.140881ms)
+  ✔ returns a unit vector from the Ollama embedding endpoint (3.523095ms)
+  ✔ answers 503 with the pull hint when the embedding model is missing (4.619359ms)
+✔ P2-06 embedding proxy (16.894883ms)
+✔ loadGraph returns nodes and edges with createdAt and honours no-db (1.859359ms)
+✔ deleteNode removes the node, reports removed edge count, and 404s unknown ids (0.765148ms)
+✔ mergeNodes keeps one node, moves its edges, and refuses self-merge or missing nodes (0.503015ms)
+✔ expandNode returns the node, its neighbours and connecting edges (0.341762ms)
+✔ linkNodes upserts one edge per triple, normalises the relation and validates (0.791577ms)
+✔ the shared merge statement set is unchanged: five statements ending in the node delete (0.178117ms)
+✔ recall returns the nearest node with its graph relation and emits one event (1.607291ms)
+✔ recall without a database is null and emits nothing (0.176295ms)
+✔ recall rejects an embedding that is empty or non-numeric (0.592519ms)
+✔ write-back stores the run and emits one event (0.817055ms)
+✔ the queue keeps at most 50 events and drains everything (0.241873ms)
+✔ two streams each receive the same event (regression: a shared drain gave it to one) (0.614522ms)
+✔ a stream only receives events emitted after it connected (0.13346ms)
+✔ a slow stream advances past events the 50-event cap trimmed away (0.203796ms)
+▶ POST /orchestrator contract
+  ✔ rejects a foreign origin before reading the body (7.831367ms)
+  ✔ rejects a non-JSON content type (7.976625ms)
+  ✔ rejects an unparsable body (3.224096ms)
+  ✔ rejects an empty query and one over 2000 characters (3.448102ms)
+  ✔ accepts a valid run with 202 and a task id (2.60684ms)
+  ✔ reads the run back by id and lands Blocked without an E2B key (58.751099ms)
+  ✔ 404s an unknown task id (1.834342ms)
+✔ POST /orchestrator contract (482.488758ms)
+▶ POST /orchestrator rate limit
+  ✔ rejects an empty query without spending budget (2.205178ms)
+  ✔ still accepts the first run after a rejected body (3.367611ms)
+  ✔ refuses the next run at the ceiling (3.242294ms)
+✔ POST /orchestrator rate limit (9.227442ms)
+✔ start creates a base sandbox by default and emits SANDBOX_START (1.149644ms)
+✔ a missing API key is one clear error, not an SDK import (0.418448ms)
+✔ an unavailable SDK says so instead of crashing the server (0.185769ms)
+✔ executeCodeInSandbox writes the file, runs it and reports the exit (1.231247ms)
+✔ a non-zero exit from the sandbox command is a result, not a throw (0.521141ms)
+✔ empty, oversized and unsupported code is refused before anything runs (0.357586ms)
+✔ browsing quotes the URL and refuses private or non-http targets (0.981052ms)
+✔ writeToSandbox records the plan and emits TASK_WRITTEN_TO_SANDBOX (0.240301ms)
+✔ kill releases the sandbox and emits SANDBOX_KILL once (0.245008ms)
+✔ shellQuote and assertSafeUrl reject what they should (0.316765ms)
+✔ rm flag order does not bypass the approval gate (0.177787ms)
+✔ the five original rm cases keep the reason string byte-for-byte (0.107972ms)
+✔ separators and quotes do not hide a recursive delete (0.177736ms)
+✔ a -- before the operand still leaves rm open (0.106429ms)
+✔ the at-cap rm flag train is still gated and classifies in under 10 ms (0.149895ms)
+✔ commands over MAX_COMMAND_CHARS fail closed with the cap reason (0.237336ms)
+✔ runCommand refuses an over-cap command before executing it, even when approved (0.217787ms)
+✔ IPv4 private ranges are read through a general dotted-quad parse, not four octets only (0.456575ms)
+✔ online Ollama reports the real model count and probe latency (1.079629ms)
+✔ offline Ollama yields no models and no latency instead of invented numbers (0.561523ms)
+✔ E2B is reported as not configured without a key and never guessed (0.160741ms)
+✔ a configured but unreachable E2B reports unreachable, not a count (0.175764ms)
+✔ collectTelemetry is deterministic for identical probes (3.0866ms)
+✔ sseFrame writes one parseable data line (0.23377ms)
+▶ P1 telemetry stream origin
+  ✔ refuses a foreign origin (5.967591ms)
+  ✔ serves the app's own stream, which arrives without an Origin header (7.907111ms)
+  ✔ serves an origin listed in LIBRARIAN_ALLOWED_ORIGINS (4.07306ms)
+  ✔ serves a localhost origin so a Vite dev server keeps working (4.216896ms)
+✔ P1 telemetry stream origin (163.505306ms)
+▶ dashboard streams share the telemetry feed
+  ✔ keeps both of two concurrent streams fed (518.054577ms)
+  ✔ keeps the remaining stream alive when the other hangs up (520.157349ms)
+✔ dashboard streams share the telemetry feed (1038.659348ms)
+ℹ tests 103
+ℹ suites 7
+ℹ pass 103
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1451.004496
+vite v6.4.6 building for production...
+transforming...
+✓ 1646 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                     0.60 kB │ gzip:   0.36 kB
+dist/assets/jetbrains-mono-vietnamese-wght-normal-Bt-aOZkq.woff2    7.50 kB
+dist/assets/jetbrains-mono-greek-wght-normal-Bw9x6K1M.woff2         9.00 kB
+dist/assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2            10.25 kB
+dist/assets/inter-greek-ext-wght-normal-DlzME5K_.woff2             11.23 kB
+dist/assets/jetbrains-mono-cyrillic-wght-normal-D73BlboJ.woff2     12.11 kB
+dist/assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2    15.20 kB
+dist/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2              18.75 kB
+dist/assets/inter-greek-wght-normal-CkhJZR-_.woff2                 19.00 kB
+dist/assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2          25.96 kB
+dist/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2        40.40 kB
+dist/assets/inter-latin-wght-normal-Dx4kXJAl.woff2                 48.26 kB
+dist/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2             85.07 kB
+dist/assets/index-B_nS8XZq.css                                    145.16 kB │ gzip:  27.77 kB
+dist/assets/trash-2-BOc-8k6B.js                                     0.53 kB │ gzip:   0.35 kB
+dist/assets/scale-Ct9YA5F9.js                                       2.44 kB │ gzip:   0.77 kB
+dist/assets/diff-DxeMECIg.js                                        6.78 kB │ gzip:   2.85 kB
+dist/assets/WikiView-BJ_P5mzP.js                                   15.12 kB │ gzip:   5.70 kB
+dist/assets/RecallView-CJSM9A7v.js                                 26.42 kB │ gzip:   7.25 kB
+dist/assets/LibrarianView-DiMU2m7_.js                              33.45 kB │ gzip:  10.22 kB
+dist/assets/GraphWorkspace-BvgBHZHQ.js                             56.07 kB │ gzip:  18.38 kB
+dist/assets/MemoryWorkspace-Bg1LPVXH.js                            72.21 kB │ gzip:  17.87 kB
+dist/assets/index-q24JejqV.js                                     408.24 kB │ gzip: 125.01 kB
+✓ built in 3.63s
+
+> cortex-signal-desk@0.1.0 eval
+> vitest run src/lib/__tests__/eval.test.ts --reporter=verbose
+
+
+ RUN  v3.2.7 /vercel/sandbox/repo
+
+stdout | src/lib/__tests__/eval.test.ts > relevance eval gate > prints the three metrics
+
+judged queries: 60
+nDCG@5     0.9558  (gate 0.90)
+recall@5   0.9333  (gate 0.78)
+recall@10  0.9444  (gate 0.90)
+
+ ✓ src/lib/__tests__/eval.test.ts > relevance eval gate > prints the three metrics 2ms
+ ✓ src/lib/__tests__/eval.test.ts > relevance eval gate > meets the nDCG@5, recall@5 and recall@10 gates 0ms
+ ✓ src/lib/__tests__/eval.test.ts > relevance eval gate > has no judged query more than 0.01 below its baseline score 1ms
+ ✓ src/lib/__tests__/eval.test.ts > judged set coverage > keeps 60 queries including the P2-05 categories 1ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  18:51:13
+   Duration  538ms (transform 111ms, setup 0ms, collect 196ms, tests 5ms, environment 0ms, prepare 102ms)
+

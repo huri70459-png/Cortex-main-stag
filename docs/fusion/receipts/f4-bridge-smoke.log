@@ -1,0 +1,12 @@
+# F4 bridge smoke test — 2026-12-17T18:56:34.186Z
+# env: node v24.23.0, Playwright chromium 1.66.0 · code state: base 48f9c9f + F4 working tree (commit pending approval) · base http://127.0.0.1:3100
+[PASS] ribbon 🧠 button opens Signal Desk tab
+[PASS] Desk iframe loads /desk — http://127.0.0.1:3100/desk
+[PASS] status bar shows desk: ok after desk:health arrives — desk: ok
+[PASS] palette lists Signal Desk group command
+[PASS] palette "Desk: Graph" navigates mounted Desk to #/graph — http://127.0.0.1:3100/desk#/graph
+[PASS] palette "Desk: Recall" navigates already-mounted Desk to #/recall — http://127.0.0.1:3100/desk#/recall
+screenshot: docs/fusion/f4/bridge-smoke.png
+[PASS] no uncaught JS errors
+info: console errors: 1
+RESULT: PASS (0 failing)

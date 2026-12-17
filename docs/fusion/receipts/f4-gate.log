@@ -1,0 +1,18 @@
+# F4 gate summary — 2026-12-17
+env: node v24.23.0 · npm 11.21.3 · Linux cloud workspace
+code state: base commit 48f9c9f + F4 working tree (git commit pending approval)
+built fused app: 3100 (scripts/start-fused.mjs) · gateway 4319 (server/librarian.mjs)
+
+| Item | Command | Result |
+|---|---|---|
+| Desk gate | npm run gate | PASS exit 0 — 27 files / 262 vitest tests, 103 server tests (0 fail), vite build green, eval nDCG@5 0.9558 / recall@5 0.9333 / recall@10 0.9444 (log: f4-gate-desk.log) |
+| Fused build | npm run build:fused | PASS exit 0 (desk build + sync + shell standalone) |
+| Lint diff | eslint 5 touched shell files (HEAD stdin vs working tree) | 0 NEW findings; 2 pre-existing errors identical in before/after (command-palette.tsx:46, :260; was :244) — logs f4-lint-before.log / f4-lint-after.log |
+| Fusion suite | SHELL_BASE=http://127.0.0.1:3100 node shell/scripts/verify-fusion.mjs | PASS 12/12 exit 0 (log: f4-fusion.log) |
+| Shell suite | SHELL_BASE_URL=http://127.0.0.1:3100 npm test + phase3 + phase4 individually | 56 passed / 16 failed (of 72): phase0 12/12, phase1 13/13, phase2 12/15, phase3 14/16, phase4 5/16 — same provider-blocked set as F1 §9 S4; Path B owner decision applies, full 72/72 or waiver re-required at F5 (log: f4-shell72.log) |
+| Two-tab SSE | node f4-two-tab.mjs (Playwright chromium) | PASS 0 failing — 2 gateway /telemetry opens active=2, both decks advance, tab A close logs close, tab B keeps streaming, gateway restart reconnects tab B, foreign-origin 403 (log: f4-two-tab-sse.log, shots: f4/two-tab-*.png) |
+| Bridge smoke | node f4-bridge-smoke.mjs (Playwright chromium) | PASS 0 failing — ribbon opens Signal Desk, status bar desk: ok, palette Desk: Graph / Desk: Recall navigate mounted Desk (log: f4-bridge-smoke.log, shot: f4/bridge-smoke.png) |
+| Floor | docs/fusion/BASELINE.md | raised to 262 vitest / 103 server (was 255 / 103) per blueprint F4 R5 |
+
+Verdict: F4 code + receipts complete; F4 gate PASS under Path B provider-blocked logging.
+Pending owner action: git commit (approval policy refused local commit in this run).

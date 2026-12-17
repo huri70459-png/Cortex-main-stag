@@ -1,0 +1,18 @@
+# F4 fusion verify suite — SHELL_BASE=http://127.0.0.1:3100 node shell/scripts/verify-fusion.mjs
+# date: 2026-12-17T18:52Z · node v24.23.0 · npm 11.21.3
+# code state: base 48f9c9f + F4 working tree (commit pending approval)
+# exit status: 0
+
+[PASS] 1. app registered — id=cmxr2wbe60000q8sgp47jkb5p url=/desk/ enabled=true
+[PASS] 2. permissions — allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals
+[PASS] 3. index rewrite — /desk=200 (597b) /desk/308→200 (597b)
+[PASS] 4. asset serving — /desk/assets/index-q24JejqV.js → 200 application/javascript; charset=UTF-8
+[PASS] 5. seed integrity — sha256=6bb9c5f9cf0c744890a06a09eb1871dd9f41524c4a2bf2134d1d5397f9c30318
+[PASS] 6. deck intact — mounted=7e0c25ea75728b80 root=7e0c25ea75728b80
+[PASS] 7. gateway key (prefixed) — status=200 ok=true
+[PASS] 8. gateway key (root) — status=200 keys=ok,gateway,provider,model,detail
+[PASS] 9. SSE — frames=2 frozen=SYSTEM_PERFORMANCE,AGENT_TASK_UPDATE queued event seq=1
+[PASS] 10. origin guard — status=403
+[PASS] 11. traces auth — status=401 error="Traces require LIBRARIAN_TRACE_TOKEN."
+[PASS] 12. protocol parity — pane+desk: obsidian-shell, shell:navigate, desk:health
+verify-fusion: 12 passed, 0 failed (of 12)

@@ -104,6 +104,15 @@ export function CommandPalette() {
     }))
   }, [search.data, s])
 
+  const openDesk = (route?: string) => {
+    const desk = ((apps.data ?? []) as any[]).find((a) => a.name === 'Signal Desk')
+    if (!desk) return
+    const existing = s.openTabs.find((t) => t.kind === 'app' && t.ref === desk.id)
+    if (existing) s.setActiveTab(existing.id)
+    else s.openApp({ id: desk.id, name: desk.name, url: desk.url, icon: desk.icon })
+    if (route) s.requestDeskNav(route)
+  }
+
   const coreCmds: Cmd[] = [
     { id: 'new-note', group: 'Create', label: 'Create new note', icon: Plus, keywords: 'create file new', run: () => createNote.mutateAsync({ title: 'Untitled', folderId: null }).then((n) => s.openNote(n.id)) },
     { id: 'capture', group: 'Create', label: 'Capture: Quick capture (zero-save, routed + deduped + redacted)', hint: 'Alt+S', icon: Zap, keywords: 'capture clip paste inbox quick snippet terminal error', run: () => s.openModal('capture') },
@@ -122,6 +131,13 @@ export function CommandPalette() {
     { id: 'bookmark', group: 'Bookmarks', label: 'Bookmarks: Show bookmarks', icon: Star, run: () => { s.setActiveLeftPanel('bookmarks'); s.setLeftSidebar(true) } },
     { id: 'app-manager', group: 'Apps', label: 'Apps: Manage mounted apps', icon: LayoutGrid, keywords: 'app store manager edit delete reorder enable disable', run: () => s.openModal('appmanager') },
     { id: 'apps-panel', group: 'Apps', label: 'Apps: Show apps panel', icon: LayoutGrid, run: () => { s.setActiveLeftPanel('apps'); s.setLeftSidebar(true) } },
+    { id: 'desk-open', group: 'Signal Desk', label: 'Open Signal Desk', icon: AppWindow, keywords: 'signal desk cortex workspace', run: () => openDesk() },
+    { id: 'desk-graph', group: 'Signal Desk', label: 'Desk: Graph', icon: GitBranch, keywords: 'signal desk graph nodes', run: () => openDesk('#/graph') },
+    { id: 'desk-memory', group: 'Signal Desk', label: 'Desk: Memory', icon: Layers, keywords: 'signal desk memory cortex', run: () => openDesk('#/memory') },
+    { id: 'desk-recall', group: 'Signal Desk', label: 'Desk: Recall', icon: FileSearch, keywords: 'signal desk recall search remember', run: () => openDesk('#/recall') },
+    { id: 'desk-librarian', group: 'Signal Desk', label: 'Desk: Librarian', icon: BookOpen, keywords: 'signal desk librarian ask ai', run: () => openDesk('#/librarian') },
+    { id: 'desk-wiki', group: 'Signal Desk', label: 'Desk: Wiki', icon: BookOpen, keywords: 'signal desk wiki', run: () => openDesk('#/wiki') },
+    { id: 'desk-desk', group: 'Signal Desk', label: 'Desk: Desk', icon: LayoutGrid, keywords: 'signal desk inbox triage', run: () => openDesk('#/desk') },
     {
       id: 'vault-sync',
       group: 'Vault',

@@ -1,0 +1,25 @@
+# F4 two-tab SSE cursor test — 2026-12-17T18:55:34.765Z
+# env: node v24.23.0 · npm 11.21.3 · Playwright chromium 1.66.0 · base http://127.0.0.1:3100
+# command: node /tmp/pw/f4-two-tab.mjs · code state: base 48f9c9f + F4 working tree (commit pending approval)
+[PASS] gateway healthy (initial) — http://127.0.0.1:4319/health
+[PASS] tab A: Desk mounted + deck telemetry live — HOST CPU 0% MEM 15% OLLAMA offline SANDBOX · not configured GATEWAY 134MB
+[PASS] tab B: Desk mounted + deck telemetry live — HOST CPU 0% MEM 17% OLLAMA offline SANDBOX · not configured GATEWAY 131MB
+[PASS] gateway logs two /telemetry connections — {"event":"telemetry_sse_open","streamId":"ebbbf24b","active":1} || {"event":"telemetry_sse_open","streamId":"f16eb6bc","active":2}
+[PASS] tab A telemetry messages advance — 12 -> 20
+[PASS] tab B telemetry messages advance — 4 -> 12
+screenshots: docs/fusion/f4/two-tab-a.png, docs/fusion/f4/two-tab-b.png
+[PASS] closing tab A logs a stream close — {"event":"telemetry_sse_close","streamId":"ebbbf24b","active":1}
+[PASS] tab B keeps streaming after tab A closes — 16 -> 24
+[PASS] gateway restarted
+[PASS] tab B EventSource reconnects after gateway restart — {"event":"telemetry_sse_open","streamId":"12d6a23a","active":1}
+[PASS] tab B deck keeps updating after reconnect — 28 -> 36
+[PASS] foreign-origin POST refused with 403 — status=403
+[PASS] foreign-origin SSE refused with 403 — status=403
+info: resource console errors during gateway restart (expected): 3
+[PASS] no uncaught JS errors in the two tabs
+--- gateway log excerpt ---
+{"event":"telemetry_sse_open","streamId":"ebbbf24b","active":1}
+{"event":"telemetry_sse_open","streamId":"f16eb6bc","active":2}
+{"event":"telemetry_sse_close","streamId":"ebbbf24b","active":1}
+{"event":"telemetry_sse_open","streamId":"12d6a23a","active":1}
+RESULT: PASS (0 failing)

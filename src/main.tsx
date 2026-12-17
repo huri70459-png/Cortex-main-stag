@@ -5,6 +5,7 @@ import "@fontsource-variable/jetbrains-mono";
 import "./styles.css";
 import App from "./App";
 import { ErrorBoundary } from "./components/ErrorBoundary";
+import { initShellBridge } from "./lib/shellBridge";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -13,3 +14,5 @@ createRoot(document.getElementById("root")!).render(
     </ErrorBoundary>
   </StrictMode>,
 );
+
+initShellBridge();

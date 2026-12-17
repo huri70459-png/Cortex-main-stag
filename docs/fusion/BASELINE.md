@@ -58,8 +58,9 @@ Exit status `0`.
 
 Those counts are as recorded on the F0 branch (base `f7d98e9`). Once PR #3 (F0-R1) and
 PR #5 (F1) landed on `main`, the same command reports **255 vitest tests / 103 server
-tests**, `vite build` green and the same three eval values; that superset is the floor
-in §7.
+tests**; F4 added the 7 `shellBridge` contract tests, raising the floor to **262 vitest
+tests / 103 server tests**, `vite build` green and the same three eval values; that
+superset is the floor in §7.
 
 ### 2.1 CI (`gate.yml`, F0-03)
 
@@ -272,5 +273,5 @@ from PLAN §12 and was not re-measured here.
 - **I2** the deck iframe stays same-origin and `fromParent` stays the only accepted sender.
 - **I3** the 18 event names in §3.1 and their `seq` cursor behaviour stay as they are.
 - **I4** `hashedProvider` stays the default embedding provider; a swap is an eval decision.
-- The gate block in §2 stays the pass bar: `255` vitest tests, `103` server tests,
-  `vite build` green, and the three eval thresholds met.
+- The gate block in §2 stays the pass bar: `262` vitest tests (F4 floor), `103` server
+  tests, `vite build` green, and the three eval thresholds met.

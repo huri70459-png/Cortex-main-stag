@@ -1,0 +1,42 @@
+=== src/lib/store.ts
+=== src/components/obsidian/app-pane.tsx
+=== src/components/obsidian/command-palette.tsx
+
+/vercel/sandbox/repo/shell/src/components/obsidian/command-palette.tsx
+   46:21  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/vercel/sandbox/repo/shell/src/components/obsidian/command-palette.tsx:46:21
+  44 |
+  45 |   useEffect(() => { inputRef.current?.focus() }, [])
+> 46 |   useEffect(() => { setRecent(loadRecent()) }, [])
+     |                     ^^^^^^^^^ Avoid calling setState() directly within an effect
+  47 |
+  48 |   // Phase 2 (§9.4): debounced hybrid search — the palette surfaces retrieval
+  49 |   // results alongside commands, with the answering mode + degraded badge  react-hooks/set-state-in-effect
+  260:21  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/vercel/sandbox/repo/shell/src/components/obsidian/command-palette.tsx:260:21
+  258 |   }, [q, all, recentCmds, searchCmds])
+  259 |
+> 260 |   useEffect(() => { setIdx(0) }, [q, searchCmds.length])
+      |                     ^^^^^^ Avoid calling setState() directly within an effect
+  261 |
+  262 |   const onKey = (e: React.KeyboardEvent) => {
+  263 |     if (e.key === 'ArrowDown') { e.preventDefault(); setIdx((i) => Math.min(filtered.length - 1, i + 1)) }    react-hooks/set-state-in-effect
+
+✖ 2 problems (2 errors, 0 warnings)
+
+=== src/components/obsidian/status-bar.tsx
+=== src/components/obsidian/ribbon.tsx

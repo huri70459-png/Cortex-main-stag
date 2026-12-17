@@ -51,6 +51,10 @@ interface ObsidianState {
   wikiPrefill: string | null
   // Phase 4 (§9.6): a one-click generator requested from the command palette
   generatorRequest: GeneratorKind | null
+  // Fusion F4: shell → Desk navigation request, consumed by the mounted app pane
+  deskNavRequest: string | null
+  // Fusion F4: last desk:health event received from the Desk iframe
+  deskHealth: { ok: boolean; at: number } | null
 
   // actions
   setLeftSidebar: (open: boolean) => void
@@ -73,6 +77,9 @@ interface ObsidianState {
   setSearchMode: (m: SearchMode) => void
   setWikiPrefill: (q: string | null) => void
   setGeneratorRequest: (k: GeneratorKind | null) => void
+  requestDeskNav: (route: string) => void
+  consumeDeskNav: () => void
+  setDeskHealth: (h: { ok: boolean; at: number }) => void
 }
 
 let tabSeq = 0
@@ -97,6 +104,8 @@ export const useObsidianStore = create<ObsidianState>((set, get) => ({
   searchMode: 'hybrid',
   wikiPrefill: null,
   generatorRequest: null,
+  deskNavRequest: null,
+  deskHealth: null,
 
   setLeftSidebar: (open) => set({ leftSidebarOpen: open }),
   setRightSidebar: (open) => set({ rightSidebarOpen: open }),
@@ -155,4 +164,7 @@ export const useObsidianStore = create<ObsidianState>((set, get) => ({
   setSearchMode: (m) => set({ searchMode: m }),
   setWikiPrefill: (q) => set({ wikiPrefill: q }),
   setGeneratorRequest: (k) => set({ generatorRequest: k }),
+  requestDeskNav: (route) => set({ deskNavRequest: route }),
+  consumeDeskNav: () => set({ deskNavRequest: null }),
+  setDeskHealth: (h) => set({ deskHealth: h }),
 }))

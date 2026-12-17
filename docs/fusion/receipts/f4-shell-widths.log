@@ -1,0 +1,14 @@
+# F4 shell UI widths — 2026-12-17T18:57:40.892Z · node v24.23.0
+[PASS] 390: ribbon Signal Desk button visible
+[PASS] 390: Desk iframe mounted
+[PASS] 390: status bar reports desk: ok
+[PASS] 390: no horizontal overflow — scrollWidth-innerWidth=0
+[PASS] 390: no page errors
+info: 390 console errors=1
+[PASS] 1280: ribbon Signal Desk button visible
+[PASS] 1280: Desk iframe mounted
+[PASS] 1280: status bar reports desk: ok
+[PASS] 1280: no horizontal overflow — scrollWidth-innerWidth=0
+[PASS] 1280: no page errors
+info: 1280 console errors=1
+RESULT: PASS (0 failing)

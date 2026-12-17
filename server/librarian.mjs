@@ -40,6 +40,7 @@ const MAX_INPUT_CHARS = 24_000;
 const MAX_OUTPUT_TOKENS = 1200;
 const OLLAMA_EMBED_MODEL = process.env.OLLAMA_EMBED_MODEL || "nomic-embed-text";
 const TELEMETRY_INTERVAL_MS = Math.max(500, Number(process.env.TELEMETRY_INTERVAL_MS || 2000));
+let activeTelemetryStreams = 0;
 const E2B_API_KEY = process.env.E2B_API_KEY || "";
 const E2B_TEMPLATE_ID = process.env.E2B_TEMPLATE_ID || "";
 const ORCHESTRATOR_MODEL = process.env.ORCHESTRATOR_MODEL || process.env.OLLAMA_MODEL || "qwen3:8b";
@@ -542,12 +543,17 @@ const server = createServer(async (req, res) => {
     res.write("retry: 3000\n\n");
     let closed = false;
     let timer = null;
+    const streamId = randomUUID().slice(0, 8);
+    activeTelemetryStreams += 1;
+    console.log(JSON.stringify({ event: "telemetry_sse_open", streamId, active: activeTelemetryStreams }));
     /* Each stream reads the queue through its own cursor: a second dashboard
      * must see the same memory events, not fight the first one for them. */
     const readNewEvents = createTelemetryCursor();
     req.on("close", () => {
       closed = true;
       if (timer) clearTimeout(timer);
+      activeTelemetryStreams = Math.max(0, activeTelemetryStreams - 1);
+      console.log(JSON.stringify({ event: "telemetry_sse_close", streamId, active: activeTelemetryStreams }));
     });
     const tick = async () => {
       if (closed) return;

@@ -1,15 +1,22 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import { useObsidianStore } from '@/lib/store'
 import { useNote, useVaultStatus, useCaptureInfo } from '@/lib/queries'
 import { Edit3, Link2, FileText, GitBranch, HardDrive, Zap } from 'lucide-react'
 import { toast } from 'sonner'
 
 export function StatusBar() {
-  const { activeNoteId, viewMode, setViewMode, openModal } = useObsidianStore()
+  const { activeNoteId, viewMode, setViewMode, openModal, deskHealth } = useObsidianStore()
   const note = useNote(activeNoteId)
   const vault = useVaultStatus()
   const capture = useCaptureInfo()
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => {
+    const t = window.setInterval(() => setNow(Date.now()), 30_000)
+    return () => window.clearInterval(t)
+  }, [])
+  const deskLabel = !deskHealth ? '—' : deskHealth.ok && now - deskHealth.at <= 90_000 ? 'ok' : 'down'
   const words = note.data?.stats?.words ?? 0
   const chars = note.data?.stats?.characters ?? 0
   const backlinks = note.data?.backlinks?.length ?? 0
@@ -52,6 +59,12 @@ export function StatusBar() {
         <button className="flex items-center gap-1 hover:text-[#dcddde]" onClick={() => openModal('graph')} title="Graph">
           <GitBranch className="h-3 w-3" /> graph
         </button>
+        <span
+          className={`flex items-center gap-1 ${deskLabel === 'ok' ? 'text-[#7bc96f]' : deskLabel === 'down' ? 'text-[#e57373]' : ''}`}
+          title="Signal Desk bridge health"
+        >
+          desk: {deskLabel}
+        </span>
       </div>
       <div className="flex items-center gap-3">
         {capture.data && (
