@@ -1,0 +1,32 @@
+f1b-deferral.log — 2026-12-17 (owner decision (a): defer, do NOT waive)
+======================================================================
+
+Last verified state: commit 8546770 (local = origin/main at time of filing).
+
+PASS
+- V1 (UI level): "F1b persistence probe 1797487000" created via Desk capture dialog
+  (note count 31→32, captures 5→6); survives reload in triage queue and graph.
+- V5 SSE: /telemetry and /desk/telemetry stream `retry: 3000` + incremental frames.
+- V6 origin guard: foreign-Origin POST /desk/librarian/approval/respond -> 403.
+- V7 traces auth: GET /librarian/traces no token -> 401.
+- V12 prod worker: prod log "[jobs] worker started ...".
+
+PARTIAL
+- V8: /desk and /desk#/graph clean (zero page/console errors); remaining 7 hash
+  routes x 3 widths not run.
+
+DEGRADED (owner-acked Path B, S4)
+- V11: z-ai provider config absent; provider routes return named 500/502 errors.
+
+DEFERRED (not waived — mandatory gates)
+- V1 raw localStorage key inspection  — needs Playwright evaluate()
+- V2 FS Picker                         — needs file chooser intercept
+- V3 Download                          — needs download event listener
+- V4 Foreign postMessage               — needs cross-origin iframe injection
+- V8 full 7 routes x 3 widths          — needs browser routing/screenshot harness
+- V9 Visual Diff (27 surfaces)         — needs screenshot + pixel diff
+- V10 Shell Regression                 — needs palette/modal interaction
+
+Reason: interactive browser runner unavailable in current workspace.
+F1a gate remains UNCLAIMED until V1-V4/V8-V10 run in a Playwright-capable
+environment. Resume F1b from this state with zero rework.
