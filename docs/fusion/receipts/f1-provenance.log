@@ -1,0 +1,13 @@
+f1-provenance.log — 2026-12-17
+== git remote -v
+origin	https://github.com/huri70459-png/Cortex-main-stag.git (fetch)
+origin	https://github.com/huri70459-png/Cortex-main-stag.git (push)
+== git log --all --oneline (Cortex-main-stag)
+27a0e58 Initial commit: Omni-Signal-Desk shell, fusion docs and state files
+89a276c WO-000: bootstrap state files [tests: n/a docs-only]
+826033f Workspace starting point
+== git cat-file -t f7d98e9
+fatal: Not a valid object name f7d98e9
+== git cat-file -t 65d95b4
+fatal: Not a valid object name 65d95b4
+CONCLUSION: both archival blobs absent in this repo; Omni-Signal-Desk is the archival remote for pre-fusion blob citations.

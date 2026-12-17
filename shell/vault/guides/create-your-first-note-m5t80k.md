@@ -3,7 +3,7 @@ id: cmuxpxywp0009na5ikkm5t80k
 title: Create your first note
 folder: guides
 createdAt: 2026-10-07T06:20:39.289Z
-updatedAt: 2026-12-17T05:05:22.166Z
+updatedAt: 2026-12-17T05:29:07.875Z
 ---
 # Create your first note
 

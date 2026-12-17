@@ -3,7 +3,7 @@ id: cmuxpxywq000bna5ivalwtpcb
 title: Get started with Obsidian
 folder: guides
 createdAt: 2026-10-07T06:20:39.291Z
-updatedAt: 2026-12-17T05:05:22.168Z
+updatedAt: 2026-12-17T05:29:07.877Z
 ---
 # Get started with Obsidian
 

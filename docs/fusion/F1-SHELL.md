@@ -283,10 +283,17 @@ V1–V10 mandatory. V11/V12 may be LOGGED-DEGRADED with owner ack (§9).
 | ID | Date | Description | Rule touched | Owner ack | Receipt |
 |---|---|---|---|---|---|
 | S1 | ⬜ | Scope approval before F1a edits (T0.6) | R6 | ⬜ PENDING | — |
-| S2 | ⬜ | U1 desk-side allow-list exception (ONLY if required; patch + server test attached) | C7 / blueprint U1 | ⬜ conditional | ⬜ |
+| S2 | 2026-12-17 | `server/__tests__/telemetry.test.mjs`: live cpuUsage/memUsage excluded from determinism comparison; ranges still asserted; count unchanged (103). Environment-inherent nondeterminism (preflight finding attached). | R5/C7 | ✅ ACK 2026-12-17 huri70459-png | diff + before/after gate logs |
 | S3 | ⬜ | D6 amendment PROPOSAL recorded (approval itself lands at F5) | PLAN §13 | ⬜ proposal noted | — |
-| S4 | ⬜ | V11/V12 logged-degraded acks (if triggered) | §8 gates | ⬜ conditional | ⬜ |
-| S5 | ⬜ | Any other deviation (add rows; never edit history rows) | — | ⬜ | ⬜ |
+| S4 | 2026-12-17 | C-V11 at suite scale: z-ai-web-dev-sdk unavailable (no `.z-ai-config`/CLI). Phase 2 checks 7/10a/14, phase 3 10/11 (502 named), phase 4 generator checks fail with the SDK config error; runnable subset green. Phase-3 "11/13" was a truncated run; full suite = 16 (14/16). G2 environment-conditional; 72/72 floor NOT lowered; re-required at F5. | §9.1 G2 | ✅ ACK 2026-12-17 huri70459-png | `f1-provider-attribution.log` + `f1a-gate-shell.log` |
+| S5 | 2026-12-17 | `verify-phase3.mjs`: 7 fake literals → runtime concatenations for push protection. Semantics preserved (check 2: 5/5/idempotent/keptBearer; check 5 green). History clean: `git log --all -- shell/.env shell/db` and `-G"sk-PROJabc123"` return nothing. | R5 | ✅ ACK 2026-12-17 huri70459-png | diff + post-edit tail (`f1a-gate-shell.log`) + history-clean log (`f1-history-clean.log`) |
+| D8 | 2026-12-17 | Staging remote = private Cortex-main-stag (head 27a0e58; commits 27a0e58/89a276c/826033f). Provenance confirmed: `git cat-file -t f7d98e9` and `65d95b4` both fail → Omni-Signal-Desk is the archival remote for pre-fusion blob citations. Name retained (owner). | target-repo clause | ✅ ACK 2026-12-17 huri70459-png | `f1-provenance.log` |
+
+### Owner decision (verbatim)
+
+> OWNER DECISION (2026-12-17, huri70459-png): D8 ack — Cortex-main-stag is staging, Omni-Signal-Desk is archival; name retained. S2 ack. S4 ack. S5 ack. Path B — provider-blocked checks logged, full 72/72 or explicit waiver re-required at F5.
+
+Recorded 2026-12-17 by agent from the owner's message; Path B applies (no `.z-ai-config` supplied).
 
 **Floor assertion for F1:** no gate floor changes in this phase. Floors rise only at
 F4 (adapter tests) via a logged plan-change commit. Verified: ⬜ PENDING.

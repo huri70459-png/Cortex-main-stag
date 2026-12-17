@@ -1,0 +1,101 @@
+f1a-gate-shell.log — shell suite full run, 2026-12-17, shell dev on :3000 (SHELL_BASE_URL default), gateway pid 33292
+=== VERBATIM TAILS (tail -14 of each phase) ===
+
+----- verify-phase0 (exit 0) -----
+[PASS] 1. trust schema present — tables: AuditEvent, JobQueue, NoteRevision
+[PASS] 2. bootstrap migration idempotent — [bootstrap] notes=49 migration-revisions-created=1 skipped(already-had-one)=48; notes without migration revision: 0
+[PASS] 3. note.create audited exactly once — events: 1
+[PASS] 4. content save -> one revision + one audit event — http=200, revisions +1, audit +1, audit.revision=true, body={"id":"cmxr4d5w30003q8pdk5zts4ai","title":"Verify Phase0 lif
+[PASS] 5. metadata save -> zero revisions, one audit event — http=200, revisions +0, audit +1, body={"id":"cmxr4d5w30003q8pdk5zts4ai","title":"Verify Phase0 lif
+[PASS] 6. delete is recoverable (snapshot + audit) — put http=200, delete http=200, delete revisions: 1, audit events: 1, content recoverable: true
+[PASS] 7. valid REINDEX_FOLDER completes — status: done, attempts: 1
+[PASS] 8. failing job dead-letters — status: dead, lastError: REINDEX_FOLDER: folder not found (nonexistent-folder-xyz)
+[PASS] 9. retry -> visible backoff -> dead-letter — attempt1 pending+backoff=true, attempt2 pending+backoff=true, final=dead
+[PASS] 10. dedupKey folds duplicate enqueues — rows for key: 1, second.deduped: true
+[PASS] 11. never-throw dead-drops on DB failure — child exit=0, dead-drop lines 0 -> 1
+[PASS] 12. reconcile replays dead-drop and rotates file — replayed=2/2, probe=reconciled, synthetic=reconciled, rotated=true
+
+verify-phase0: 12 passed, 0 failed (of 12)
+
+----- verify-phase1 (exit 0) -----
+[PASS] 2. full sync mirrors every note — http=200, notes=48, mirrors=48, files=48, watcher=true, reconcile=322 ms (exported 0, imported 0)
+[PASS] 3. fresh note exported with frontmatter — path=verify-phase1-roundtrip-1797485349337-nu1fh6.md, frontmatter=true, id-line=true
+[PASS] 4. no tmp leftovers from atomic writes — leftovers: 0
+[PASS] 5. disk edit imported by watcher — imported=true, disk-sync revision=true
+[PASS] 6. external .md imported as note — note="External note 1797485349337", audit=true, file removed after delete=true
+[PASS] 7. DB edit exported to disk — http=200, file updated=true
+[PASS] 8. both-sides edit -> 409 conflict state — conflict marked=true, gated http=409 err=vault-conflict, 3-way detail=true, listed=true
+[PASS] 9. resolve conflict (disk version wins) — ok=true, status=synced, disk line in db=true, audit=true, save-after=200
+[PASS] 10. three-way merge unit checks — clean=true, conflict-detected=true, one-sided=true, identical-insert=true
+[PASS] 11. delete propagation both directions — db-delete: file existed -> removed; disk-delete: note gone=true, delete revision=true
+[PASS] 12. data: URI extracted to .attachments (sha256) — file=true, .md refs attachment=true, route http=200, db keeps data URI=true
+[PASS] 13. 1,000-note reconcile < 5 s — inserted=1000, exported=1000, new files=1000, engine=1599 ms (wall 1639 ms), cleanup left 0 files / 0 mirrors
+
+verify-phase1: 13 passed, 0 failed (of 13)
+
+----- verify-phase2 (exit 1) -----
+[PASS] 5. search v2 hybrid mode (not degraded) — http=200, effectiveMode=hybrid, degraded=false, provider=shell-hash-v1
+[PASS] 6. golden set: hybrid vs keyword — search recall@2 hybrid=10/10 recall@3 hybrid=10/10 keyword=10/10, MRR hybrid=0.95 keyword=1 (floor 0.9), evidence score hybrid=6.95 > keyword=6.03 (per-question never worse: true), expected-evidence misses=0
+[FAIL] 7. grounded golden answer with valid citations — refused=undefined, citations=0 all-in-evidence=false, cites expected note=undefined, keyword=false, mode=undefined
+[PASS] 8. unsupported question refuses with evidence list — refused=true, reason="the closest spans fall below the evidence thresholds", evidence spans=1
+[PASS] 9. citation validation strips fabricated markers — kept=[1,2], [9] stripped=true, [7][42] all invalid handled=true
+[FAIL] 10a. suggested questions generated + content-hash cached — generated=0 questions, cached read=12 ms (<1000), regenerated on hash change=false
+[PASS] 10b. note delete evicts question cache + vector row — sq row gone=true, vector row gone=true
+[PASS] 11. NoteVector lifecycle (coverage, sweep, hash follows content) — vectors=49/49 notes, ghost swept=true, contentHash changed on edit=true
+[PASS] 12. provider unavailable degrades to keyword-only (badged) — requested=hybrid -> answered=keyword, degraded=true, still answers=true
+[PASS] 13. rollback switches (SEARCH_MODE env + search.mode setting) — env probe=keyword, setting pinned=keyword, restored=hybrid
+[FAIL] 14. wiki.query audit events (grounded + refusal) — recent events=1, well-formed=1, grounded=false, refusal=true
+
+verify-phase2: 12 passed, 3 failed (of 15)
+failed checks: 7. grounded golden answer with valid citations, 10a. suggested questions generated + content-hash cached, 14. wiki.query audit events (grounded + refusal)
+
+----- verify-phase3 (exit 1) -----
+[PASS] 6. reveal original is audited (never silent, never irreversible) — returned=1, original-ok=true, audit=1
+[PASS] 7. saveNote entrypoint redaction (editor save, entrySource=editor) — placeholder=true, rows=1, frontmatter=1
+[PASS] 8. routing live: confident folder match + Inbox fallback — confident=LLM-Wiki@0.59 (fallback=false), fallback=Inbox, vault-mirrored=true
+[PASS] 9. fold: same paste twice inside the window folds to one note — folded=true, occurrences=2, frontmatter=x2, redaction rows=2, fold-audit=1, notes-with-hash=1
+[FAIL] 10. terminal-error capture → Action row + recovery re-extraction (LLM) — capture-action=detected ("Error detected — fix extraction failed"), db-rows=1, re-extract=502/extraction returned no usable fix
+[FAIL] 11. action lifecycle: legal walk, illegal 400s, verified-only counting — walk=false, gates=BROKEN, retry=true, resolved=4 (verified-only=true), audits=2
+[PASS] 12. memory engine: folder summary regenerates on the queue — job=true, summary=## State LLM-Wiki functions as the permanent Tier …, audit=24, read-model=true
+[PASS] 13. rollback: disabled pipeline 503s, memory job fails VISIBLY, re-enable recovers — gate=503/capture-disabled, job-visible-fail=true ("capture pipeline disabled (CAPTURE_ENABL…"), re-capture=true, empty-folder-summary=true
+[PASS] 14. delete eviction: redaction rows die with the note; actions + revisions survive — redaction rows 2→0, actions 1→1 (survive), delete-revision=1
+[PASS] 15. reclassify: legacy spool through the gate (routing + dedup + redaction metadata) — cli=0, receipt=true, routed=LLM-Wiki, secret-redacted=true, migration-entries=1, audit=1
+[PASS] 16. bridge + UI wiring (dialog, banner, memory card, settings, palette, status, ribbon, app) — bridge=true, dispatch=true, hotkey=true, banner=true, memory-card=true, settings=true, palette=true, status=true, quick-app=true
+[cleanup] notes/folders/settings restored
+
+phase3: 14 passed, 2 failed — 10. terminal-error capture → Action row + recovery re-extraction (LLM); 11. action lifecycle: legal walk, illegal 400s, verified-only counting
+
+----- verify-phase4 (exit 1) -----
+[FAIL] 6. folder-digest audio (Phase 3 rolling summary as the source) — summary=false, status=400, sourceNoteId=undefined, undefined turns, undefined tok
+[FAIL] 7. mind map live (3-level outline → interactive render + Mermaid) — branches=0 (leafful=0), mermaid=false, contract=false
+[FAIL] 8. mind map export as a Mermaid note (cached re-export deduplicates) — note=false, frontmatter=false, audit=0, dedup=false
+[FAIL] 9. deck live: 500-word note → working 8-card-target deck (flashcard contract) — words=525, cards=0 (target 8), materialized=true, frontmatter=false, contract=false
+[FAIL] 10. deck cache: no duplicates on re-run; deleted card re-materializes for free — first re-run dup-free=false (0→0), after delete 0, healed=0 (remat=undefined)
+[FAIL] 11. word guardrail: >20,000 refused (422 + audit) unless explicitly confirmed — bar=true (33601w), refused-audit=1, setting-bar gate=422, confirm→500 (contract=false)
+[FAIL] 12. rollback: 503 generators-disabled everywhere; artifacts stay playable; re-enable caches — 503s=3/3, artifact-playable=false, re-enabled cached=undefined
+[FAIL] 13. asset survival: audio playable after source deletion — prerequisite failed: check 4 did not produce an audio asset
+[PASS] 14. bridge + Flashcards auto-deck wiring — bridge=true, dispatch(app-actor)=true, app-mode=true
+[PASS] 15. shell UI wiring (editor panel, palette commands, Settings → Generators, store) — panel=true, palette=true, settings=true, store=true
+[FAIL] 16. output contract + audit ledger + ops read model — contract-uniform=false, runs audio/mind/deck=18/23/14, byKind={}, tokens=0, cached-saves=30
+[cleanup] notes/folders/settings/assets restored
+
+phase4: 5 passed, 11 failed — 4. audio overview live (script → alternating TTS → one merged WAV); 5. audio cache reuse — cached:true, no new cost, /api/assets serves RIFF; 6. folder-digest audio (Phase 3 rolling summary as the source); 7. mind map live (3-level outline → interactive render + Mermaid); 8. mind map export as a Mermaid note (cached re-export deduplicates); 9. deck live: 500-word note → working 8-card-target deck (flashcard contract); 10. deck cache: no duplicates on re-run; deleted card re-materializes for free; 11. word guardrail: >20,000 refused (422 + audit) unless explicitly confirmed; 12. rollback: 503 generators-disabled everywhere; artifacts stay playable; re-enable caches; 13. asset survival: audio playable after source deletion; 16. output contract + audit ledger + ops read model
+
+=== TOTALS ===
+verify-phase0: 12 passed, 0 failed (of 12)
+verify-phase1: 13 passed, 0 failed (of 13)
+verify-phase2: 12 passed, 3 failed (of 15)
+phase3: 14 passed, 2 failed — 10. terminal-error capture → Action row + recovery re-extraction (LLM); 11. action lifecycle: legal walk, illegal 400s, verified-only counting
+phase4: 5 passed, 11 failed — 4. audio overview live (script → alternating TTS → one merged WAV); 5. audio cache reuse — cached:true, no new cost, /api/assets serves RIFF; 6. folder-digest audio (Phase 3 rolling summary as the source); 7. mind map live (3-level outline → interactive render + Mermaid); 8. mind map export as a Mermaid note (cached re-export deduplicates); 9. deck live: 500-word note → working 8-card-target deck (flashcard contract); 10. deck cache: no duplicates on re-run; deleted card re-materializes for free; 11. word guardrail: >20,000 refused (422 + audit) unless explicitly confirmed; 12. rollback: 503 generators-disabled everywhere; artifacts stay playable; re-enable caches; 13. asset survival: audio playable after source deletion; 16. output contract + audit ledger + ops read model
+Sum of checks reported: 12 + 13 + 15 + 16 + 16 = 72
+Passed: 12 + 13 + 12 + 14 + 5 = 56 ; Failed: 0 + 0 + 3 + 2 + 11 = 16
+
+=== TRUNCATION RECONCILIATION (phase 3) ===
+Earlier reported run: 'verify-phase3: 11 passed, 2 failed' = 13 checks executed (11+2).
+Full suite reports 16 checks (this run: 14 passed, 2 failed of 16).
+The 13-check run was a truncated run (commands cut short), not a different suite version.
+Worklog's 16-check suite confirmed: 16 checks, 14 pass, 2 fail (10 LLM, 11 lifecycle).
+
+=== PROVIDER-BLOCKED FAILURES ===
+z-ai-web-dev-sdk: no .z-ai-config / no z-ai CLI. Phase 2: checks 7, 10a, 14. Phase 3: 10 (502 extraction returned no usable fix), 11 (lifecycle walk depends on 10). Phase 4: 4-13, 16.
+Source: /tmp/phase*.log captured this run.

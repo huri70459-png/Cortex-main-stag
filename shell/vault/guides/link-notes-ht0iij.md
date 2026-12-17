@@ -3,7 +3,7 @@ id: cmuxpxyws000dna5iikht0iij
 title: Link notes
 folder: guides
 createdAt: 2026-10-07T06:20:39.293Z
-updatedAt: 2026-12-17T05:05:22.170Z
+updatedAt: 2026-12-17T05:29:07.878Z
 ---
 # Link notes
 

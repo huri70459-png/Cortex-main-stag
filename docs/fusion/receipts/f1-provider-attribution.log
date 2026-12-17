@@ -1,0 +1,62 @@
+f1-provider-attribution.log — 2026-12-17 (C-V11 / Path B, owner-acked)
+====================================================================
+
+Provider state: z-ai-web-dev-sdk cannot initialise. No `.z-ai-config` in project,
+home, or /etc; no `z-ai` CLI on PATH.
+Named SDK error (verbatim, every route below):
+  "Configuration file not found or invalid. Please create .z-ai-config in your project, home directory, or /etc."
+
+Probe commands run against shell dev on :3000 (gateway pid 33292):
+
+  POST /api/wiki/query {"question":"How do I create my first note?"}
+    -> HTTP 500  {"ok":false,"error":"Configuration file not found or invalid. Please create .z-ai-config ..."}
+  GET  /api/questions?noteId=<note>
+    -> HTTP 502  {"error":"Configuration file not found or invalid. Please create .z-ai-config ..."}
+  POST /api/generators/audio {"noteId":"<note>"}
+    -> HTTP 500  {"ok":false,"error":"Configuration file not found or invalid. ..."}
+  POST /api/generators/mindmap {"noteId":"<note>"}
+    -> HTTP 500  {"ok":false,"error":"Configuration file not found or invalid. ..."}
+  POST /api/generators/deck {"noteId":"<note>"}
+    -> HTTP 500  {"ok":false,"error":"Configuration file not found or invalid. ..."}
+  POST /api/actions/<note>/extract (re-extraction, phase 3 check 10)
+    -> 502 "extraction returned no usable fix" (verify-phase3 tail)
+  GET  /api/generators
+    -> HTTP 200 {"enabled":true,"wordLimit":20000,"hosts":[...],"recent":[...],"stats":{"byKind":{},"tokensTotal":0,"cachedSaves":N}}
+
+ATTRIBUTION TABLE — phase 2 (3 failures)
+-----------------------------------------
+| Check | Route | Observed | Attribution |
+| 7. grounded golden answer with valid citations | POST /api/wiki/query | 500, ok:false, error=SDK config missing | z-ai provider absent (C-V11) |
+| 10a. suggested questions generated + content-hash cached | GET /api/questions?noteId=… | 502, error=SDK config missing | z-ai provider absent (C-V11) |
+| 14. wiki.query audit events (grounded + refusal) | POST /api/wiki/query | refusal path records (1 event), grounded path fails before producing answer | z-ai provider absent (C-V11); refusal=true is a valid non-provider path |
+
+ATTRIBUTION TABLE — phase 3 (2 failures)
+-----------------------------------------
+| Check | Route | Observed | Attribution |
+| 10. terminal-error capture → Action row + recovery re-extraction | capture + re-extract | capture-action detected, db-rows=1, re-extract=502 "extraction returned no usable fix" | z-ai provider absent (C-V11) |
+| 11. action lifecycle: legal walk, illegal 400s, verified-only counting | /api/actions | walk=false, gates=BROKEN, retry=true, resolved=4, verified-only=true, audits=2 | depends on check 10's LLM extraction; provider absent (C-V11) |
+
+ATTRIBUTION TABLE — phase 4 (11 failures)
+-----------------------------------------
+| Check | Route | Observed | Attribution |
+| 4. audio overview live | POST /api/generators/audio | status=500, SDK config missing | z-ai provider absent (C-V11) |
+| 5. audio cache reuse | POST /api/generators/audio + /api/assets | cached=undefined, assets 0→0, serve 404 | downstream of check 4; provider absent |
+| 6. folder-digest audio | POST /api/jobs (digest) | summary=false, status=400 | generator needs LLM summary; provider absent |
+| 7. mind map live | POST /api/generators/mindmap | branches=0, contract=false | z-ai provider absent (C-V11) |
+| 8. mind map export as Mermaid note | POST /api/generators/mindmap | note=false, audit=0, dedup=false | downstream of check 7; provider absent |
+| 9. deck live | POST /api/generators/deck | status=500, cards=0, contract=false | z-ai provider absent (C-V11) |
+| 10. deck cache | POST /api/generators/deck | 0→0, dup-free=false, healed=0 | downstream of check 9; provider absent |
+| 11. word guardrail | POST /api/generators/mindmap | bar=true (422+audit ok), confirm→500 contract=false | confirm path calls generator; provider absent |
+| 12. rollback generators-disabled | POST /api/generators/* | 503s=3/3 ok; artifact-playable=false (no artifact from check 4) | downstream of check 4; provider absent |
+| 13. asset survival | /api/assets/<id> | prerequisite failed: check 4 produced no audio asset | downstream of check 4; provider absent |
+| 16. output contract + audit ledger + ops read model | GET /api/generators | byKind={}, tokens=0, cached-saves=30, contract-uniform=false | no successful generator runs; byKind/tokens stay empty until provider exists |
+
+V11 RESPONSE-SHAPE PROBE (degraded shape is explicit, not a fake success)
+------------------------------------------------------------------------
+- Provider-failing routes return a JSON error envelope `{ok:false,error}` or `{error}`
+  with HTTP 500/502 and the named SDK message — no fabricated content, no silent 200.
+- Invalid-input guards (400 source-required, 404 note/asset-not-found) and
+  generators-disabled 503 rollback path all pass (phase 4 preflight; checks 12).
+- /api/generators reports honest empty stats (byKind={}, tokensTotal=0) rather than invented counts.
+- Verdict: V11 DEGRADED SHAPE OK (logged-degraded, owner-acked 2026-12-17, Path B).
+  Full 72/72 or explicit waiver is re-required at F5.

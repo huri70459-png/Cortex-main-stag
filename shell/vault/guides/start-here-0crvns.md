@@ -3,7 +3,7 @@ id: cmuxpxywl0005na5ib60crvns
 title: Start here
 folder: guides
 createdAt: 2026-10-07T06:20:39.285Z
-updatedAt: 2026-12-17T05:05:22.158Z
+updatedAt: 2026-12-17T05:29:07.870Z
 ---
 # Start here
 

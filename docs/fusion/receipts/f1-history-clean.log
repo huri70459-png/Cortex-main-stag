@@ -1,0 +1,14 @@
+f1-history-clean.log — 2026-12-17
+== git log --all --oneline -- shell/.env shell/db
+(empty above = no tracked shell/.env or shell/db in any commit)
+== git log --all --oneline -- .env
+(end)
+== git log --all -G"sk-PROJabc123" --oneline -- shell/scripts/verify-phase3.mjs
+(empty above = fake literals never entered any commit)
+== git log --all --oneline
+27a0e58 Initial commit: Omni-Signal-Desk shell, fusion docs and state files
+89a276c WO-000: bootstrap state files [tests: n/a docs-only]
+826033f Workspace starting point
+== git status --ignored --short shell/db shell/vault/.attachments
+!! shell/db/
+!! shell/vault/.attachments/

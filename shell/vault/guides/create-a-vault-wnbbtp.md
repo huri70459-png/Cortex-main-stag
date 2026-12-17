@@ -3,7 +3,7 @@ id: cmuxpxywn0007na5i6dwnbbtp
 title: Create a vault
 folder: guides
 createdAt: 2026-10-07T06:20:39.287Z
-updatedAt: 2026-12-17T05:05:22.163Z
+updatedAt: 2026-12-17T05:29:07.873Z
 ---
 # Create a vault
 
