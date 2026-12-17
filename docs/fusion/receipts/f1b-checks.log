@@ -1,0 +1,26 @@
+f1b-checks.log — 2026-12-17, prod standalone on 127.0.0.1:3000
+==============================================================
+
+V4 (partial): deck telemetry reachable via SSE; sha256(public/CORTEX-ULTRON.html)=
+  7e0c25ea75728b806c0b3dbbc65e96f3cd2f007e4e8102252c3d8e25be1d7985, identical in
+  shell/public/desk; sha256(public/brain.json)=
+  6bb9c5f9cf0c744890a06a09eb1871dd9f41524c4a2bf2134d1d5397f9c30318 (matches baseline).
+  foreign-postMessage check not run in browser: PENDING.
+V5 PASS: `curl -sN :3000/telemetry` and `/desk/telemetry` both stream `retry: 3000`
+  + event: SYSTEM_PERFORMANCE/AGENT_TASK_UPDATE frames incrementally.
+V6 PASS: POST /desk/librarian/approval/respond with Origin: https://evil.example -> 403.
+V7 PASS: GET /librarian/traces without token -> 401 {"error":"Traces require LIBRARIAN_TRACE_TOKEN."}.
+V11 DEGRADED (acked, S4): POST /api/wiki/query -> 500 named SDK config error.
+V12 PASS (worker part): prod log shows "[jobs] worker started (interval 15 s, kinds: REINDEX_FOLDER, SYNC_VAULT, COMPRESS_FOLDER)".
+  End-to-end folder-digest drain not run (needs provider for LLM summary).
+
+Browser pass (mcp browser, prod :3000; /desk, /, /apps/wiki, /apps/echo, /apps/whiteboard
+x phone 390 / tablet 768 / desktop 1440):
+  pageErrors=[] consoleErrors=[] networkFailures=[]; /desk title "Cortex Signal Desk".
+  Advisory: phone overflow in /apps/echo cards (34px); axe serious unlabeled form
+  elements in echo (6) and whiteboard (1); small text; contrast notes.
+
+NOT YET RUN (F1b open): V1 localStorage continuity in-pane, V2 vault FS picker,
+V3 download fallback, V8 9-route console cleanliness matrix, V9 27 in-pane
+screenshots diff, V10 27-app launch + modals, V4 foreign postMessage.
+F1b gate: not claimable until these are executed.

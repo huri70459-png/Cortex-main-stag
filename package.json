@@ -15,7 +15,7 @@
     "gate": "tsc -b --pretty false && vitest run --reporter=dot && node --test server/__tests__/*.test.mjs && vite build && npm run eval",
     "sync:desk": "node scripts/sync-desk.mjs",
     "build:fused": "npm run build && node scripts/sync-desk.mjs && npm --prefix shell run build",
-    "start:fused": "npm --prefix shell run start:node",
+    "start:fused": "node scripts/start-fused.mjs",
     "register:desk": "node scripts/register-desk-app.mjs",
     "gate:shell": "npm --prefix shell test",
     "gate:fusion": "node shell/scripts/verify-fusion.mjs",

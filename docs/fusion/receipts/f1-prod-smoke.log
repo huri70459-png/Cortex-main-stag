@@ -1,0 +1,13 @@
+f1-prod-smoke.log — 2026-12-17, prod standalone on 127.0.0.1:3000 via npm run start:fused
+Fixes applied before smoke:
+  - shell/next.config.ts: outputFileTracingRoot = <repo root>
+  - scripts/start-fused.mjs: loads shell/.env, absolute DATABASE_URL/VAULT_ROOT/AUDIT_FALLBACK_PATH, spawns standalone server on 127.0.0.1:3000
+  - package.json start:fused -> node scripts/start-fused.mjs
+  - wrapper bug found+fixed: inherited container HOSTNAME bound server to 172.19.0.22; now FUSED_HOSTNAME || 127.0.0.1
+
+S1 npm run build:fused                 -> BUILD_FUSED_EXIT=0
+S2 start:fused                         -> ready in 2s, listener 127.0.0.1:3000
+S3 routes: /api/apps=200 /desk=200 /desk/=200 title=<title>Cortex Signal Desk /api/notes=200 /librarian/health=200; app Signal Desk /desk/ enabled=true
+S4 node shell/scripts/verify-fusion.mjs -> FUSION_EXIT=0, 12 passed, 0 failed
+S5 dead-drop path: appended probe to shell/logs/audit-fallback.jsonl; POST /api/jobs reconcile-audit -> replayed=1 rotated=/vercel/sandbox/repo/shell/logs/audit-fallback.jsonl.reconciled-1797485949743.jsonl
+RESULT: S1-S5 PASS

@@ -1,19 +1,12 @@
-# STATE — PulseBoard
-Updated: 2026-12-17 · Updated-by: agent (bootstrap)
+# STATE — Cortex-main-stag / Omni-Signal-Desk
+Updated: 2026-12-17 · Updated-by: agent (F1a receipts + F1b partial)
 
-Stage:            S0 complete → entering S1 (PRD)
-Current WO:       none (spec phase)
-Next action:      Obtain GOAL.md approval (S0 gate), then draft PRD with Given/When/Then criteria
-Last green ckpt:  pending (bootstrap commit this WO)
-Repo status:      GREEN (docs only; no app code yet)
-
-## Blockers
-- B-001: GOAL.md approval pending (blocks S0 exit)
-
-## Pending assumptions
-- A-001 (billing model) — confirm at S1
-- A-002 (auth providers) — confirm at S1
-
-## Notes for next session
-- RESUME protocol: read all state files → smoke-verify last ckpt → reconcile ledger vs repo → continue.
-- Do not start S6 core build until S1–S5 gates pass.
+Stage:            F1a (shell + mount) — receipts filed; F1b (V1–V12) in progress
+Current WO:       F1b verification
+Done this turn:   D3 port fix; §9 rows S2/S4/S5/D8 + owner decision; f1a-gate-shell.log;
+                  f1-provider-attribution.log; BOOTSTRAP.md + f1-bootstrap-drill.log;
+                  outputFileTracingRoot + scripts/start-fused.mjs; f1-prod-smoke.log;
+                  f1b-checks.log (V5/V6/V7/V12 PASS, V11 degraded acked)
+Open:             F1b V1,V2,V3,V4(postMessage),V8,V9,V10 not executed;
+                  shell/package-lock.json not committed;
+                  .z-ai-config absent (Path B; 72/72 or waiver required at F5)

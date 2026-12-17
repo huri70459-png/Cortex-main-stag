@@ -1,0 +1,16 @@
+f1-bootstrap-drill.log — fresh-clone drill, 2026-12-17
+clone: git clone /vercel/sandbox/repo /tmp/f1-drill (commit f0a59bc, no shell/.env present)
+1. npm ci                       -> ROOT_CI_EXIT=0
+2. (cd shell && npm install)    -> SHELL_INSTALL_EXIT=0 (no shell lockfile; npm install)
+3. shell/.env created (DATABASE_URL=file:/tmp/f1-drill/shell/db/custom.db)
+4. npx prisma generate          -> Generated Prisma Client (v6.19.3)
+   npx prisma db push           -> db/custom.db created (245760 bytes)
+5. npm run build (root desk)    -> DESK_BUILD_EXIT=0 (built in 4.34s)
+   node scripts/sync-desk.mjs   -> synced dist -> shell/public/desk
+6. (cd shell && npm run build)  -> BUILD_EXIT=0
+7. first start WITHOUT desk build: /api/apps 200, /desk 404, /desk/ 308 -> Signal Desk absent
+8. SHELL_BASE=http://127.0.0.1:3010 node scripts/register-desk-app.mjs -> created app Signal Desk
+9. after sync+rebuild+restart: GET /desk=200 /desk/=200 title=Cortex Signal Desk; /api/notes=200; /librarian/health=200
+   GAP FOUND DURING DRILL: desk assets must be synced BEFORE shell build (step 6 then 7);
+   registering without SHELL_BASE targets :3000, not the drill server.
+   Documented in docs/fusion/BOOTSTRAP.md.
